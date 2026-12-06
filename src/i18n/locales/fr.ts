@@ -99,7 +99,7 @@
     learnMore: "En savoir plus",
     viewAll: "Tout voir",
     from: "À partir de",
-    perPerson: "pers.",
+    perPerson: "par personne",
     nights: "nuits",
     night: "nuit",
     illustrative: "Illustratif",
@@ -125,7 +125,7 @@
     readMore: "Lire la suite",
     pendingVerification: "Vérification en cours",
     illustrativePriceNote:
-      "Prix indicatif de planification, deux personnes partageant, vols internationaux exclus.",
+      "Prix indicatif par personne, sur la base de deux voyageurs, vols exclus.",
   },
   packages: {
     title: "Séjours éclipse - Programmes illustratifs en Tunisie",
@@ -136,7 +136,7 @@
     headerDesc:
       "Commencez par une côte, une île, le Sahara ou un simple petit-déjeuner d'éclipse. Ces programmes montrent comment un voyage peut s'organiser ; ils sont illustratifs, ne constituent pas un stock en direct et ne peuvent pas être payés sur ce site.",
     illustrativeBanner:
-      "Séjours illustratifs. Les prix sont des estimations de planification pour deux voyageurs partageant. Ils excluent les vols internationaux, ne sont pas des devis et n'impliquent ni disponibilité hôtelière, ni partenariat, ni réservation confirmée.",
+      "Séjours illustratifs. Les prix sont des estimations par personne, sur la base de deux voyageurs. Ils excluent les vols internationaux, ne sont pas des devis et n'impliquent ni disponibilité hôtelière, ni partenariat, ni réservation confirmée.",
     sideBySide: "Comparer les programmes",
     sideBySideDesc:
       "La durée de l'éclipse ci-dessous est calculée pour chaque base à partir des éléments besseliens NASA. Le prix est la base illustrative avant options.",
@@ -167,6 +167,7 @@
     afternoon: "Après-midi",
     evening: "Soir",
     day: "Jour",
+    dayExperience: "Expérience jour",
     gallery: "Galerie",
     route: "Itinéraire",
     faq: "Questions",

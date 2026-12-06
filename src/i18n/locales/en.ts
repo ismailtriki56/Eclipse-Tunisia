@@ -167,6 +167,7 @@
     afternoon: "Afternoon",
     evening: "Evening",
     day: "Day",
+    dayExperience: "Day experience",
     gallery: "Gallery",
     route: "Route",
     faq: "Questions",

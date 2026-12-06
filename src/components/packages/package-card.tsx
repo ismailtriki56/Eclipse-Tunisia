@@ -39,7 +39,9 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           <Badge tone="total">
-            {pkg.nights} {pkg.nights === 1 ? t.common.night : t.common.nights}
+            {pkg.nights === 0
+              ? t.packages.dayExperience
+              : `${pkg.nights} ${pkg.nights === 1 ? t.common.night : t.common.nights}`}
           </Badge>
           <Badge tone="sample">{t.common.illustrative}</Badge>
         </div>
