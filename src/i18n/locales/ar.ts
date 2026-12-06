@@ -12,6 +12,8 @@
     stays: "الإقامة",
     flights: "الرحلات",
     plan: "الطلب",
+    experiences: "التجارب",
+    safety: "السلامة",
   },
   header: {
     planTrip: "اطلب عرض سعر",

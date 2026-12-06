@@ -12,6 +12,8 @@
     stays: "Stays",
     flights: "Flights",
     plan: "Plan",
+    experiences: "Experiences",
+    safety: "Safety",
   },
   header: {
     planTrip: "Request a quote",

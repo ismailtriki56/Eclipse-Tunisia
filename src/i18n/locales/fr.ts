@@ -12,6 +12,8 @@
     stays: "Hôtels",
     flights: "Vols",
     plan: "Demande",
+    experiences: "Expériences",
+    safety: "Sécurité",
   },
   header: {
     planTrip: "Demander un devis",

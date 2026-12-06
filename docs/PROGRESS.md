@@ -478,3 +478,31 @@ pointer events over the toolbar, making the map/grid toggle unclickable.
   header with localized `primaryNav` / `mobileNav` keys in en/fr/ar (813 keys
   per locale).
 - Verified: i18n check, typecheck, lint and the 200-page production build.
+
+---
+
+## Phase C — Premium Design (current session)
+
+### C1. Typography and Spacing Tokens
+- Added design tokens to `globals.css`: typography (H1 76-84px desktop / 40-44px mobile, section titles 52-56px, eyebrows 12px uppercase .28em dark gold #8A6420), spacing (90px desktop / 56px mobile section spacing, 1280px max width), radius (2px/4px/8px), shadows, gold hairline dividers, stats band numbers (clamp 36-42px gold Cormorant)
+- Added utility classes: `.container-premium`, `.section-spacing`, `.section-title`, `.eyebrow`, `.h1-premium`, `.stats-band-number`, `.card-premium`, `.btn-premium`, `.btn-primary`, `.btn-outline-light`, `.btn-outline-dark`
+- Applied to Hero component: H1 uses clamp(48px, 5vw, 84px), eyebrow uses new token, container uses `.container-premium`
+
+### C2. Buttons
+- Updated `Button`/`ButtonLink`: 2px radius (`rounded-[2px]`), gold primary with navy text, inverse is navy primary on light, outline white on dark
+- Removed pill shapes (was `rounded-md`/`rounded-full`)
+
+### C3. Package Cards
+- Updated `PackageCard`: 4px radius, 1px #E4DAC8 border, shadow `0 18px 40px rgba(31,53,86,.08)`, hover lift 4px, 4/3 photo aspect
+- Photo credit as tiny caption (10px white/80) overlaid at bottom of image
+- Removed "Illustrative" pill from each card (single quiet line under grid remains on packages page)
+- Night count as small navy-and-gold badge, price in Cormorant ~22px with "From"/"per person" tiny caps
+- Longest totality ribbon (gold 2px border) computed from data via `totalityDestinations()[0]`
+
+### C4. Availability States
+- Updated `Badge`: limited = solid #D9A94F with navy text; sold_out = solid #B4432F white uppercase .14em tracking
+- Sold out cards: 35% desaturation + 25% navy overlay, price muted, "Join waiting list" outlined button opens enquiry with package preselected
+- Updated `availability.ts`: 2 limited (mahdia-signature, djerba-total-totality), 1 sold_out (sfax-signature)
+- Added locale keys: `dayExperience`, `longestTotality`, `waitlist`, `imageAlt` in en/fr/ar
+
+All checks pass: typecheck, lint, i18n:check (817 keys), tests (6), verify:eclipse (37), build (200 pages).
