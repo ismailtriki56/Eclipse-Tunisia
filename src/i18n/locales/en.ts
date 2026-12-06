@@ -610,6 +610,7 @@
     contact: "Contact",
     privacy: "Privacy",
     terms: "Terms",
+    contactEmail: "Contact email",
     tagline:
       "The 2027 total solar eclipse, from the Sahara to the Gulf of Tunis. Every eclipse figure is computed from the NASA GSFC catalogue.",
     illustrative:

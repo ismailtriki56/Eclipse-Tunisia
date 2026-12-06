@@ -11,6 +11,10 @@ export const site = {
   nasaEclipseUrl: "https://eclipse.gsfc.nasa.gov/SEsearch/SEdata.php?Ecl=+20270802",
   nasaMapUrl:
     "https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=20270802",
+  /** Contact email from env (NEXT_PUBLIC_CONTACT_EMAIL). */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  /** Legal entity name from env (NEXT_PUBLIC_LEGAL_ENTITY). */
+  legalEntity: process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "",
 } as const;
 
 export const nav = [

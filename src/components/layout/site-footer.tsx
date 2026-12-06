@@ -53,6 +53,22 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-ivory/45">
               {t.footer.illustrative}
             </p>
+            {site.contactEmail && (
+              <p className="mt-4 text-sm text-ivory/70">
+                <span className="font-semibold text-gold">{t.footer.contactEmail}: </span>
+                <a
+                  href={`mailto:${site.contactEmail}`}
+                  className="underline underline-offset-2 hover:text-gold"
+                >
+                  {site.contactEmail}
+                </a>
+              </p>
+            )}
+            {site.legalEntity && (
+              <p className="mt-2 text-xs text-ivory/50">
+                {site.legalEntity}
+              </p>
+            )}
           </div>
           {columns.map((column) => (
             <div key={column.title}>
@@ -79,6 +95,9 @@ export function SiteFooter() {
           <p>
             &copy; {site.copyrightYear} {t.footer.copyright}
           </p>
+          {site.legalEntity && (
+            <p className="text-ivory/50">{site.legalEntity}</p>
+          )}
           <p>
             {t.footer.dataSource}:{" "}
             <a

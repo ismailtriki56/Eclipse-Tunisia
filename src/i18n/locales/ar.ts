@@ -604,6 +604,7 @@
     contact: "اتصل بنا",
     privacy: "الخصوصية",
     terms: "الشروط",
+    contactEmail: "بريد الاتصال",
     tagline:
       "كسوف 2027 الكلي، من الصحراء إلى خليج تونس. كل رقم فلكي محسوب من كتالوج NASA GSFC.",
     illustrative:

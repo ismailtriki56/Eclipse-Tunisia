@@ -612,6 +612,7 @@
     contact: "Contact",
     privacy: "Confidentialité",
     terms: "Conditions",
+    contactEmail: "E-mail de contact",
     tagline:
       "L'éclipse totale de 2027, du Sahara au golfe de Tunis. Chaque valeur astronomique est calculée à partir du catalogue NASA GSFC.",
     illustrative:
