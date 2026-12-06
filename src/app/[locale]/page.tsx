@@ -5,6 +5,7 @@ import { FeaturedPackages } from "@/components/home/featured-packages";
 import { PathTable } from "@/components/home/path-table";
 import { TravelTools } from "@/components/home/travel-tools";
 import { SafetyBanner } from "@/components/home/safety-banner";
+import { PrivateBespoke } from "@/components/home/private-bespoke";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <PathTable />
       <TravelTools />
       <SafetyBanner />
+      <PrivateBespoke />
     </>
   );
 }

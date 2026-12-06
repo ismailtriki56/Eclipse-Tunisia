@@ -8,6 +8,7 @@ import { getDestination } from "@/data/destinations";
 import { circumstancesFor } from "@/lib/eclipse/destinations";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { getDictionary, isLocale } from "@/i18n";
+import { PrivateBespoke } from "@/components/home/private-bespoke";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -139,6 +140,9 @@ export default async function PackagesPage({ params }: Props) {
             </div>
           ))}
         </div>
+
+        <PrivateBespoke />
+
       </Container>
     </>
   );
