@@ -22,19 +22,25 @@ export function Hero() {
       <div className="absolute inset-0">
         <Image
           src={hero.url}
-          alt={hero.alt}
+          alt={t.hero.imageAlt ?? hero.alt}
           width={hero.width}
           height={hero.height}
           priority
           sizes="100vw"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover animate-slow-zoom"
+          style={{
+            animationDuration: "20s",
+            animationTimingFunction: "ease-in-out",
+            animationIterationCount: "infinite",
+            animationDirection: "alternate",
+          }}
         />
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(14,28,50,.82), rgba(14,28,50,.5) 48%, rgba(14,28,50,.08))",
+              "linear-gradient(90deg, rgba(14,28,50,.55), rgba(14,28,50,.45) 45%, rgba(14,28,50,.15) 65%, transparent)",
           }}
         />
       </div>

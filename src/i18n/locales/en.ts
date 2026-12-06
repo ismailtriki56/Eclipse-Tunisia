@@ -46,6 +46,7 @@
     seconds: "sec",
     complete:
       "The eclipse has passed. The published circumstances remain accurate as a record of what was observed.",
+    imageAlt: "The Sun's golden corona and streamers during a total solar eclipse, with the eclipsed sun on the right third.",
   },
   stats: {
     longest: "Longest totality in Tunisia",

@@ -355,7 +355,7 @@ export const packages: TravelPackage[] = [
     nightlyAdjustment: 0,
     singleSupplement: 0,
     currency: "USD",
-    imageKey: "djerbaBeach",
+    imageKey: "djerbaSunrise",
     summary:
       "A single eclipse morning with hotel pickup, a reserved viewing spot, certified glasses, a Tunisian breakfast before totality and a post-eclipse toast. Choose Djerba, Mahdia or Sfax.",
     bestFor: ["Short stays", "Cruise and city breaks", "Families"],

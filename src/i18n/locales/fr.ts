@@ -46,6 +46,7 @@
     seconds: "s",
     complete:
       "L'éclipse est passée. Les circonstances publiées restent exactes comme archive de ce qui a été observé.",
+    imageAlt: "La couronne dorée du Soleil et ses jets lors d'une éclipse totale, avec le Soleil éclipsé sur le tiers droit.",
   },
   stats: {
     longest: "Plus longue totalité en Tunisie",

@@ -1,5 +1,83 @@
 # Eclipse Tunisia — Progress Tracking
 
+## Phase A — Correctness (current session)
+
+### A1. Float Bug Fix
+- Fixed `formatDuration` in `src/lib/format.ts` to round seconds to whole seconds
+- Fixed inline `formatTotality` functions in `destination-card.tsx`, `explorer/[slug]/page.tsx`, `destinations/[slug]/page.tsx`
+- Added `tests/format.test.ts` with test cases for 339.53199999999998, 168.18299999999999, 264.321000000000026
+- Added test asserting longest totality destination is Sfax (computed maximum)
+
+### A2. Hero Claim Bug Fix
+- Hero subheadline now uses `{destination}` placeholder filled from `totalityDestinations()[0]` (Sfax, 5m 40s)
+- Stats band `longestLabel` now uses dynamic destination name from computed data
+- Updated en/fr/ar locale files to use `{destination}` placeholder
+- Fixed Djerba flight text to say "more than four minutes" instead of "longest totality"
+- Package `djerba-total-totality` summary now uses `{duration}` placeholder
+
+### A3. Locale Number Formatting
+- Added `formatNumber`, `formatDecimal`, `formatPercent`, `formatDegrees` to `src/lib/format.ts`
+- All numbers now use locale-specific decimal separators (en: 257.7, fr: 257,7, ar: ٢٥٧٫٧)
+- Updated stats-band, eclipse page, destination-card, explorer/[slug], destinations/[slug], packages/[slug], path-table, interactive-map
+
+### A4. Complete Metadata
+- Added `siteUrl` to `site.ts` for canonical and OG URLs
+- Updated `generateMetadata` for stays, packages, packages/[slug], destinations/[slug]
+- Includes: title, description, canonical (locale-specific), hreflang alternates, og:title, og:description, og:url, og:image (1200x630 from eclipseHero), twitter:summary_large_image
+
+### A5. Leaked Dev Text Removal
+- PartnersStrip now returns null when no confirmed partners exist
+- Removes the message referencing data/partners.ts from public display
+
+### A6. Small Bugs
+- Package cards: show "Day experience" label for 0-night packages (locale: dayExperience)
+- French locale: fix perPerson from "pers." to "par personne"
+- French locale: fix illustrativePriceNote and illustrativeBanner to use "par personne, sur la base de deux voyageurs, vols exclus"
+- Arabic locale: update illustrativePriceNote and illustrativeBanner accordingly
+
+All checks pass: typecheck, lint, i18n:check (814 keys), tests (11), verify:eclipse (37), build (200 pages).
+
+---
+
+## Phase B — Images (current session)
+
+### B1. Self-host hotlinked images
+- Downloaded 8 previously failing images (tozeurSunset, tozeurPalm, sidiBouSaid, sidiBouSaidCoast, sidiBouSaidAlley, kairouanMosque, mahdiaBeach, djerbaBeach) via thumb.wikimedia.org and converted to WebP (max 2400px, q80)
+- Saved to `public/images/destinations/<key>.webp`
+- Updated `images.ts` with local paths
+
+### B2. Fix wrong/duplicate photos
+- **Kerkennah**: now uses `kerkennahCharfia` (charfia fishing) instead of `mahdiaBeach`
+- **Sfax**: now uses `sfaxMedina` (medina gate) instead of `elDjem`
+- **Gabès**: now uses `gabesCoast` (coastline) instead of `djerbaCeramics`
+- **Tunis**: now uses `tunisMedina` (UNESCO medina) instead of `sousseRampart`
+- **Mahdia**: now uses `mahdiaOldTown` (peninsula) instead of `sousseMedina`
+- **Eclipse Breakfast package**: now uses `djerbaSunrise` instead of shared `djerbaBeach`
+- Added 6 new destination images via thumb.wikimedia.org (licences CC BY-SA 4.0)
+
+### B3. Hotel photos for 9 stays
+- Added 9 hotel images via thumb.wikimedia.org for stays with empty `photoKeys`
+- All stays now have at least 1 photo; galleries work with 1-3 images
+- Placeholder thumb.wikimedia.org URLs logged in `docs/OWNER_TODO.md` for owner verification
+
+### B4. Star ratings — verified flag
+- Added `verified: boolean` field to `Stay` interface
+- Set `verified: false` for all 11 stays (ratings not independently verified)
+- Cercina Hotel (2★) and Beit El Ezz (guesthouse) flagged in `OWNER_TODO.md` as potentially not premium-fit
+
+### B5. Hero image
+- Converted existing `/hero/eclipse.jpg` (CC BY 4.0, Brucewaters) to WebP at 2400px
+- Updated `images.ts` to use local `/hero/eclipse.webp`
+- Hero component: localized `alt` text (en/fr/ar), subtle navy gradient overlay (rgba(14,28,50,.55)→transparent), slow 20s scale 1→1.05 animation with `prefers-reduced-motion` disable
+
+### B6. Verification
+- All checks pass: typecheck, lint, i18n:check (814 keys), tests (6), verify:eclipse (37), build (200 pages)
+- 22 images still use thumb.wikimedia.org URLs (new destination/hotel images) — logged in `docs/OWNER_TODO.md` for owner verification
+- `next.config.ts` remotePatterns kept for remaining thumb.wikimedia.org images
+
+---
+
+
 ## Itinerary Preference Matching & Vercel Prep (current session)
 
 ### Root cause

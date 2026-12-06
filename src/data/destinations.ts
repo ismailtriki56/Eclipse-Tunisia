@@ -144,7 +144,7 @@ export const destinations: Destination[] = [
       "Medical services",
     ],
     accessibility: null,
-    imageKey: "djerbaCeramics",
+    imageKey: "gabesCoast",
     notes:
       "Gabès lies inside the path of totality, a short distance north of the centre line, which gives several minutes of totality in comfortable surroundings. The coast road to Djerba runs through the path.",
     practicalities: [
@@ -281,7 +281,7 @@ export const destinations: Destination[] = [
       "Local medical services",
     ],
     accessibility: null,
-    imageKey: "sousseMedina",
+    imageKey: "mahdiaOldTown",
     notes:
       "Mahdia lies inside the path of totality, close to its southern edge. The totality is short, but the centre of the old town and the beaches around the peninsula are wide open and unobstructed.",
     practicalities: [
@@ -389,7 +389,7 @@ export const destinations: Destination[] = [
       "Hospitals and pharmacies",
     ],
     accessibility: null,
-    imageKey: "sousseRampart",
+    imageKey: "tunisMedina",
     notes:
       "Tunis is outside the path of totality and sees a partial eclipse of about 97%. It is the practical arrival point for international travellers and the best place to sort out transport, equipment and supplies.",
     practicalities: [
@@ -417,7 +417,7 @@ export const destinations: Destination[] = [
       "Car hire and taxis",
     ],
     accessibility: null,
-    imageKey: "elDjem",
+    imageKey: "sfaxMedina",
     notes:
       "Sfax sits close to the centre line, so the city sees a long totality. The medina, the Kasbah and the Archaeological Museum make it a practical base if you want a city rather than a beach for eclipse morning.",
     practicalities: [
@@ -445,7 +445,7 @@ export const destinations: Destination[] = [
       "Basic medical services",
     ],
     accessibility: null,
-    imageKey: "mahdiaBeach",
+    imageKey: "kerkennahCharfia",
     notes:
       "The islands lie inside the path of totality, with an open western horizon over the sea. Infrastructure is limited, so this is a base for travellers who value quiet over facilities and who confirm ferry times in advance.",
     practicalities: [

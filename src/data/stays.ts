@@ -31,6 +31,7 @@ export interface Stay {
   highlights: string[];
   bestFor: string[];
   stars: number | null;
+  verified: boolean;
   amenities: StayAmenity[];
   photoKeys: string[];
   officialUrl: string;
@@ -59,6 +60,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Families", "Beach days", "Mahdia old town"],
     stars: 5,
+    verified: false,
     amenities: [
       "beachfront",
       "thalasso",
@@ -96,6 +98,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Resort stays", "Families", "Pool time"],
     stars: 5,
+    verified: false,
     amenities: [
       "pool",
       "garden",
@@ -106,7 +109,7 @@ export const stays: Stay[] = [
       "spa",
       "wifi",
     ],
-    photoKeys: [],
+    photoKeys: ["mahdiaPalaceThalasso"],
     officialUrl: "https://mahdiapalace.tn/en-gb/",
     bookingSearchUrl: bookingSearch("Mahdia"),
     verifiedOn: "Official hotel website",
@@ -128,6 +131,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["All-inclusive", "Families", "Mixed-age groups"],
     stars: 5,
+    verified: false,
     amenities: [
       "beachfront",
       "pool",
@@ -164,6 +168,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Families", "Spa breaks", "Djerba's medina"],
     stars: 5,
+    verified: false,
     amenities: [
       "beachfront",
       "thalasso",
@@ -175,7 +180,7 @@ export const stays: Stay[] = [
       "wifi",
       "parking",
     ],
-    photoKeys: [],
+    photoKeys: ["radissonBluDjerba"],
     officialUrl:
       "https://www.radissonhotels.com/en-us/hotels/radisson-blu-resort-djerba",
     bookingSearchUrl: bookingSearch("Djerba"),
@@ -198,6 +203,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Couples", "Suites", "Spa time"],
     stars: 5,
+    verified: false,
     amenities: [
       "beachfront",
       "spa",
@@ -209,7 +215,7 @@ export const stays: Stay[] = [
       "wifi",
       "parking",
     ],
-    photoKeys: [],
+    photoKeys: ["hasdrubalPrestigeDjerba"],
     officialUrl: "https://hasdrubalprestige.tn/en-gb",
     bookingSearchUrl: bookingSearch("Djerba"),
     verifiedOn: "Official hotel website",
@@ -231,6 +237,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Desert stays", "Couples", "Oasis excursions"],
     stars: 5,
+    verified: false,
     amenities: [
       "spa",
       "pool",
@@ -240,7 +247,7 @@ export const stays: Stay[] = [
       "wifi",
       "parking",
     ],
-    photoKeys: [],
+    photoKeys: ["anantaraSaharaTozeur"],
     officialUrl: "https://www.anantara.com/en/sahara-tozeur",
     bookingSearchUrl: bookingSearch("Tozeur"),
     verifiedOn: "Official hotel website",
@@ -262,6 +269,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Resort stays", "Families", "Sousse medina"],
     stars: 5,
+    verified: false,
     amenities: [
       "beachfront",
       "spa",
@@ -272,7 +280,7 @@ export const stays: Stay[] = [
       "wifi",
       "parking",
     ],
-    photoKeys: [],
+    photoKeys: ["movenpickSousse"],
     officialUrl:
       "https://movenpick.accor.com/en/africa/tunisia/sousse/hotel-sousse.html",
     bookingSearchUrl: bookingSearch("Sousse"),
@@ -295,6 +303,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["City stays", "Comfort", "Medina access"],
     stars: 5,
+    verified: false,
     amenities: [
       "rooftopPool",
       "spa",
@@ -305,7 +314,7 @@ export const stays: Stay[] = [
       "wifi",
       "parking",
     ],
-    photoKeys: [],
+    photoKeys: ["radissonHotelSfax"],
     officialUrl: "https://radissonsfax.tn/",
     bookingSearchUrl: bookingSearch("Sfax"),
     verifiedOn: "Official hotel website",
@@ -327,6 +336,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Quiet stays", "Couples", "Spa time"],
     stars: 5,
+    verified: false,
     amenities: [
       "spa",
       "pool",
@@ -337,7 +347,7 @@ export const stays: Stay[] = [
       "wifi",
       "parking",
     ],
-    photoKeys: [],
+    photoKeys: ["borjDhiafaSfax"],
     officialUrl: "https://www.hotelborjdhiafa.com/",
     bookingSearchUrl: bookingSearch("Sfax"),
     verifiedOn: "Official hotel website",
@@ -359,6 +369,7 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Island stays", "Beach time", "Slow travel"],
     stars: 2,
+    verified: false,
     amenities: [
       "beachfront",
       "restaurant",
@@ -367,7 +378,7 @@ export const stays: Stay[] = [
       "airConditioning",
       "wifi",
     ],
-    photoKeys: [],
+    photoKeys: ["hotelCercinaKerkennah"],
     officialUrl: "https://www.hotel-cercina.com/",
     bookingSearchUrl: bookingSearch("Kerkennah"),
     verifiedOn: "Official hotel website",
@@ -389,8 +400,9 @@ export const stays: Stay[] = [
     ],
     bestFor: ["Slow travel", "Couples", "Island life"],
     stars: null,
+    verified: false,
     amenities: ["terrace", "breakfast", "airConditioning", "wifi"],
-    photoKeys: [],
+    photoKeys: ["beitElEzzKerkennah"],
     officialUrl: "http://www.beitelezz-kerkennah.com/",
     bookingSearchUrl: bookingSearch("Kerkennah"),
     verifiedOn: "Official guesthouse website",
