@@ -36,6 +36,7 @@ export interface Stay {
   officialUrl: string;
   bookingSearchUrl: string;
   verifiedOn: string;
+  verified: boolean;
 }
 
 const bookingSearch = (city: string) =>
@@ -78,6 +79,7 @@ export const stays: Stay[] = [
       "https://www.iberostar.com/en/hotels/mahdia/iberostar-selection-royal-el-mansour",
     bookingSearchUrl: bookingSearch("Mahdia"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "mahdia-palace-thalasso",
@@ -110,6 +112,7 @@ export const stays: Stay[] = [
     officialUrl: "https://mahdiapalace.tn/en-gb/",
     bookingSearchUrl: bookingSearch("Mahdia"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "nour-palace-resort-thalasso",
@@ -146,6 +149,7 @@ export const stays: Stay[] = [
     officialUrl: "https://nourpalace.tn/en-gb/",
     bookingSearchUrl: bookingSearch("Mahdia"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "radisson-blu-athenee-palace-djerba",
@@ -180,6 +184,7 @@ export const stays: Stay[] = [
       "https://www.radissonhotels.com/en-us/hotels/radisson-blu-resort-djerba",
     bookingSearchUrl: bookingSearch("Djerba"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "hasdrubal-prestige-djerba",
@@ -213,6 +218,7 @@ export const stays: Stay[] = [
     officialUrl: "https://hasdrubalprestige.tn/en-gb",
     bookingSearchUrl: bookingSearch("Djerba"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "anantara-sahara-tozeur",
@@ -244,6 +250,7 @@ export const stays: Stay[] = [
     officialUrl: "https://www.anantara.com/en/sahara-tozeur",
     bookingSearchUrl: bookingSearch("Tozeur"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "movenpick-resort-marine-spa-sousse",
@@ -277,6 +284,7 @@ export const stays: Stay[] = [
       "https://movenpick.accor.com/en/africa/tunisia/sousse/hotel-sousse.html",
     bookingSearchUrl: bookingSearch("Sousse"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "radisson-hotel-sfax",
@@ -309,6 +317,7 @@ export const stays: Stay[] = [
     officialUrl: "https://radissonsfax.tn/",
     bookingSearchUrl: bookingSearch("Sfax"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "borj-dhiafa-sfax",
@@ -341,6 +350,7 @@ export const stays: Stay[] = [
     officialUrl: "https://www.hotelborjdhiafa.com/",
     bookingSearchUrl: bookingSearch("Sfax"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "hotel-cercina-kerkennah",
@@ -371,6 +381,7 @@ export const stays: Stay[] = [
     officialUrl: "https://www.hotel-cercina.com/",
     bookingSearchUrl: bookingSearch("Kerkennah"),
     verifiedOn: "Official hotel website",
+    verified: false,
   },
   {
     slug: "beit-el-ezz-kerkennah",
@@ -394,6 +405,7 @@ export const stays: Stay[] = [
     officialUrl: "http://www.beitelezz-kerkennah.com/",
     bookingSearchUrl: bookingSearch("Kerkennah"),
     verifiedOn: "Official guesthouse website",
+    verified: false,
   },
 ];
 

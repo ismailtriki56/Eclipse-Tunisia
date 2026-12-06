@@ -7,13 +7,13 @@ import {
   ExternalLink,
   ImageOff,
   Scale,
-  Search,
   Star,
 } from "lucide-react";
 import { stays, stayCities, type Stay } from "@/data/stays";
 import { getImage, imageCredit } from "@/data/images";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { getDestination } from "@/data/destinations";
 import { destinationText } from "@/lib/destination-text";
@@ -87,7 +87,15 @@ export function StaysDirectory() {
       render: (stay: Stay) =>
         (hotelDetails[stay.slug]?.highlights ?? stay.highlights).join(" · "),
     },
-    { label: t.stays.starRating, render: (stay: Stay) => ratingLabel(stay) },
+    {
+      label: t.stays.starRating,
+      render: (stay: Stay) =>
+        stay.verified && stay.stars !== null
+          ? <span className="text-gold-600">{ratingLabel(stay)}</span>
+          : stay.stars === null
+          ? t.stays.guesthouse
+          : <span className="text-muted">{t.stays.ratingUnconfirmed}</span>,
+    },
     {
       label: t.stays.amenities,
       render: (stay: Stay) =>
@@ -343,15 +351,14 @@ export function StaysDirectory() {
                     {t.stays.officialSite}{" "}
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                  <a
-                    href={stay.bookingSearchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 hover:underline"
+                  <ButtonLink
+                    href="/plan"
+                    variant="primary"
+                    size="sm"
+                    className="shrink-0"
                   >
-                    <Search className="h-3.5 w-3.5" />
-                    {t.stays.searchRates}
-                  </a>
+                    {t.stays.enquireConcierge}
+                  </ButtonLink>
                 </div>
               </div>
             </article>

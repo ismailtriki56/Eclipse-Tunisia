@@ -680,10 +680,12 @@
     highlights: "Highlights",
     visitSite: "Visit site",
     searchRates: "Search current rates",
+    enquireConcierge: "Enquire with our concierge",
     addToCompare: "Add {name} to comparison",
     removeFromCompare: "Remove {name} from comparison",
     stars: "{count}-star",
     guesthouse: "Guesthouse",
+    ratingUnconfirmed: "Rating unconfirmed",
     note: "{count} properties are listed. Listing a property is not an endorsement or a partnership.",
   },
   stayAmenities: {

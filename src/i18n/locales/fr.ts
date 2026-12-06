@@ -683,10 +683,12 @@
     highlights: "Points forts",
     visitSite: "Voir le site",
     searchRates: "Rechercher les tarifs actuels",
+    enquireConcierge: "Demander un devis à notre concierge",
     addToCompare: "Ajouter {name} à la comparaison",
     removeFromCompare: "Retirer {name} de la comparaison",
     stars: "{count} étoiles",
     guesthouse: "Maison d'hôtes",
+    ratingUnconfirmed: "Note non confirmée",
     note: "{count} établissements sont listés. Un référencement n'est ni une recommandation ni un partenariat.",
   },
   stayAmenities: {
