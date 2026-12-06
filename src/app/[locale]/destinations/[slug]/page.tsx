@@ -9,9 +9,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { destinations, getDestination } from "@/data/destinations";
 import { getImage, imageCredit } from "@/data/images";
 import { circumstancesFor } from "@/lib/eclipse/destinations";
-import { getDictionary, isLocale, defaultLocale, type Locale } from "@/i18n";
+import { getDictionary, isLocale, defaultLocale, locales, type Locale } from "@/i18n";
 import { destinationDetail, destinationText, facilityText } from "@/lib/destination-text";
 import { formatPercent, formatNumber } from "@/lib/format";
+import { site } from "@/lib/site";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -22,14 +23,48 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { locale: raw, slug } = await params;
+  const locale = isLocale(raw) ? raw : defaultLocale;
   const destination = getDestination(slug);
   if (!destination) return {};
-  const dictionary = getDictionary(isLocale(locale) ? locale : defaultLocale);
+  const dictionary = getDictionary(locale);
   const text = destinationText(dictionary, destination);
+  const asset = getImage(destination.imageKey);
+  const languages = Object.fromEntries(
+    locales.map((item) => [item, `${site.siteUrl}/${item}/destinations/${slug}`]),
+  ) as Record<string, string>;
+
   return {
+    metadataBase: new URL(site.siteUrl),
     title: `${text.name} — ${dictionary.destinationPage.detailTitleSuffix}`,
     description: text.summary,
+    alternates: {
+      canonical: `/${locale}/destinations/${slug}`,
+      languages,
+    },
+    openGraph: {
+      title: `${text.name} — ${dictionary.destinationPage.detailTitleSuffix}`,
+      description: text.summary,
+      type: "website",
+      locale:
+        locale === "fr" ? "fr_FR" : locale === "ar" ? "ar_TN" : "en_GB",
+      url: `/${locale}/destinations/${slug}`,
+      siteName: site.name,
+      images: [
+        {
+          url: asset.url,
+          width: asset.width,
+          height: asset.height,
+          alt: asset.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${text.name} — ${dictionary.destinationPage.detailTitleSuffix}`,
+      description: text.summary,
+      images: [asset.url],
+    },
   };
 }
 

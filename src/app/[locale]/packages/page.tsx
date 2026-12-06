@@ -7,16 +7,55 @@ import { packages } from "@/data/packages";
 import { getDestination } from "@/data/destinations";
 import { circumstancesFor } from "@/lib/eclipse/destinations";
 import { formatDuration, formatMoney } from "@/lib/format";
-import { getDictionary, isLocale } from "@/i18n";
+import { getDictionary, isLocale, locales } from "@/i18n";
+import { site } from "@/lib/site";
+import { images } from "@/data/images";
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = getDictionary(isLocale(locale) ? locale : "en");
-  return { title: t.packages.title, description: t.packages.description };
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "en";
+  const t = getDictionary(locale);
+  const hero = images.eclipseHero;
+  const languages = Object.fromEntries(
+    locales.map((item) => [item, `${site.siteUrl}/${item}/packages`]),
+  ) as Record<string, string>;
+
+  return {
+    metadataBase: new URL(site.siteUrl),
+    title: t.packages.title,
+    description: t.packages.description,
+    alternates: {
+      canonical: `/${locale}/packages`,
+      languages,
+    },
+    openGraph: {
+      title: t.packages.title,
+      description: t.packages.description,
+      type: "website",
+      locale:
+        locale === "fr" ? "fr_FR" : locale === "ar" ? "ar_TN" : "en_GB",
+      url: `/${locale}/packages`,
+      siteName: site.name,
+      images: [
+        {
+          url: hero.url,
+          width: 1200,
+          height: 630,
+          alt: hero.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.packages.title,
+      description: t.packages.description,
+      images: [hero.url],
+    },
+  };
 }
 
 export default async function PackagesPage({ params }: Props) {

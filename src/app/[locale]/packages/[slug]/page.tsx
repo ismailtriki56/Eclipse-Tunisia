@@ -15,8 +15,9 @@ import { staysForDestination } from "@/data/stays";
 import { availabilityFor } from "@/data/availability";
 import { circumstancesFor } from "@/lib/eclipse/destinations";
 import { formatDuration, formatMoney, formatDegrees } from "@/lib/format";
-import { getDictionary, isLocale, type Locale } from "@/i18n";
+import { getDictionary, isLocale, locales, type Locale } from "@/i18n";
 import { localePath } from "@/lib/locale-path";
+import { site } from "@/lib/site";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -36,16 +37,50 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug, locale } = await params;
+  const { slug, locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "en";
   const pkg = getPackage(slug);
   if (!pkg) return {};
-  const t = getDictionary(isLocale(locale) ? locale : "en");
+  const t = getDictionary(locale);
   const text = (
     t.packageText as Record<string, { name: string; summary: string }>
   )[pkg.slug];
+  const asset = getImage(pkg.imageKey);
+  const languages = Object.fromEntries(
+    locales.map((item) => [item, `${site.siteUrl}/${item}/packages/${slug}`]),
+  ) as Record<string, string>;
+
   return {
+    metadataBase: new URL(site.siteUrl),
     title: `${text?.name ?? pkg.name} - ${t.packages.headerEyebrow}`,
     description: text?.summary ?? pkg.summary,
+    alternates: {
+      canonical: `/${locale}/packages/${slug}`,
+      languages,
+    },
+    openGraph: {
+      title: `${text?.name ?? pkg.name} - ${t.packages.headerEyebrow}`,
+      description: text?.summary ?? pkg.summary,
+      type: "website",
+      locale:
+        locale === "fr" ? "fr_FR" : locale === "ar" ? "ar_TN" : "en_GB",
+      url: `/${locale}/packages/${slug}`,
+      siteName: site.name,
+      images: [
+        {
+          url: asset.url,
+          width: asset.width,
+          height: asset.height,
+          alt: asset.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${text?.name ?? pkg.name} - ${t.packages.headerEyebrow}`,
+      description: text?.summary ?? pkg.summary,
+      images: [asset.url],
+    },
   };
 }
 

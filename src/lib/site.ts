@@ -11,6 +11,8 @@ export const site = {
   nasaEclipseUrl: "https://eclipse.gsfc.nasa.gov/SEsearch/SEdata.php?Ecl=+20270802",
   nasaMapUrl:
     "https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=20270802",
+  /** Base URL for canonical links and Open Graph. Set via NEXT_PUBLIC_SITE_URL in production. */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://eclipse-tunisia.vercel.app",
 } as const;
 
 export const nav = [
