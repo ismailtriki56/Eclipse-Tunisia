@@ -35,7 +35,7 @@
     eyebrow: "Total solar eclipse · 2 August 2027",
     headline: "The longest total solar eclipse of the century crosses Tunisia.",
     subheadline:
-      "On 2 August 2027 totality peaks at 6 min 23 s in Egypt, the longest between 1991 and 2114. From Djerba, Tunisia gets {duration} of darkness at midday.",
+      "On 2 August 2027 totality peaks at 6 min 23 s in Egypt, the longest between 1991 and 2114. From {destination}, Tunisia gets {duration} of darkness at midday.",
     viewPackages: "View eclipse packages",
     explorePath: "Explore the path",
     countdown: "Time remaining until greatest eclipse",
@@ -396,7 +396,7 @@
         city: "Djerba",
         role: "Southern island gateway",
         bestFor: "Djerba, Gabès and the south-east",
-        note: "The most direct arrival point for Djerba, where the island sees some of the longest totality in Tunisia.",
+        note: "The most direct arrival point for Djerba, where the island sees more than four minutes of totality.",
       },
       TOE: {
         name: "Tozeur–Nefta International Airport",

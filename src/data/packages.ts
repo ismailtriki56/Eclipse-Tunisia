@@ -159,7 +159,7 @@ export const packages: TravelPackage[] = [
     currency: "USD",
     imageKey: "djerbaBeach",
     summary:
-      "Four nights on Djerba, where our verified circumstances give the longest totality in Tunisia. A slower island rhythm, whitewashed Houmt Souk and long beaches.",
+      "Four nights on Djerba, where our verified circumstances give {duration} of totality. A slower island rhythm, whitewashed Houmt Souk and long beaches.",
     bestFor: ["Long totality", "Island stays", "Families"],
     eclipseBase: "djerba",
     included: [

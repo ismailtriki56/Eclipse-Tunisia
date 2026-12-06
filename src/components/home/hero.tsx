@@ -8,14 +8,20 @@ import { site } from "@/lib/site";
 import { totalityDestinations } from "@/lib/eclipse/destinations";
 import { formatDuration } from "@/lib/format";
 import { useLanguage } from "@/context/language-context";
+import { destinationText } from "@/lib/destination-text";
 
 export function Hero() {
   const { t } = useLanguage();
   const hero = images.eclipseHero;
   const longest = totalityDestinations()[0];
+  const longestName = longest
+    ? destinationText(t, longest.destination).name
+    : "";
   const duration =
     formatDuration(longest?.centralDurationSeconds ?? null) ?? t.common.partial;
-  const subheadline = t.hero.subheadline.replace("{duration}", duration);
+  const subheadline = t.hero.subheadline
+    .replace("{destination}", longestName)
+    .replace("{duration}", duration);
 
   return (
     <section className="relative isolate flex min-h-[80vh] items-end overflow-hidden bg-navy">

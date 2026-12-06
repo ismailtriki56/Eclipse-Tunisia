@@ -58,8 +58,9 @@ export function formatTimeInZone(
 
 export function formatDuration(seconds: number | null): string | null {
   if (seconds === null) return null;
-  const minutes = Math.floor(seconds / 60);
-  const remaining = seconds % 60;
+  const totalSeconds = Math.round(seconds);
+  const minutes = Math.floor(totalSeconds / 60);
+  const remaining = totalSeconds % 60;
   if (minutes === 0) return `${remaining}s`;
   if (remaining === 0) return `${minutes} min`;
   return `${minutes} min ${remaining}s`;

@@ -3,17 +3,21 @@
 import { eclipseFacts, totalityDestinations } from "@/lib/eclipse/destinations";
 import { formatDuration } from "@/lib/format";
 import { useLanguage } from "@/context/language-context";
+import { destinationText } from "@/lib/destination-text";
 
 export function StatsBand() {
   const { t } = useLanguage();
   const longest = totalityDestinations()[0];
+  const longestName = longest
+    ? destinationText(t, longest.destination).name
+    : "";
   const greatestClock = eclipseFacts.greatestEclipseLocal.split(" ")[0];
 
   const items = [
     {
       label: t.stats.longest,
       value: formatDuration(longest?.centralDurationSeconds ?? null),
-      note: t.stats.longestLabel,
+      note: longestName,
     },
     {
       label: t.stats.greatest,

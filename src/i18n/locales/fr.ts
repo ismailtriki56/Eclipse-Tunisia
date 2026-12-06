@@ -35,7 +35,7 @@
     eyebrow: "Éclipse totale de Soleil · 2 août 2027",
     headline: "La plus longue éclipse totale du siècle traverse la Tunisie.",
     subheadline:
-      "Le 2 août 2027, la totalité atteint 6 min 23 s en Égypte, la plus longue entre 1991 et 2114. Depuis Djerba, la Tunisie connaît {duration} d'obscurité en plein midi.",
+      "Le 2 août 2027, la totalité atteint 6 min 23 s en Égypte, la plus longue entre 1991 et 2114. Depuis {destination}, la Tunisie connaît {duration} d'obscurité en plein midi.",
     viewPackages: "Voir les séjours éclipse",
     explorePath: "Explorer la bande",
     countdown: "Temps restant avant la plus grande éclipse",
@@ -396,7 +396,7 @@
         city: "Djerba",
         role: "Porte d'entrée du sud insulaire",
         bestFor: "Djerba, Gabès et le sud-est",
-        note: "Le point d'arrivée le plus direct pour Djerba, où l'île connaît l'une des plus longues totalités de Tunisie.",
+        note: "Le point d'arrivée le plus direct pour Djerba, où l'île connaît plus de quatre minutes de totalité.",
       },
       TOE: {
         name: "Aéroport international de Tozeur–Nefta",
