@@ -5,7 +5,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { InteractiveMap } from "@/components/map/interactive-map";
 import { eclipseFacts, allCircumstances } from "@/lib/eclipse/destinations";
 import { site } from "@/lib/site";
-import { getDictionary, isLocale, defaultLocale } from "@/i18n";
+import { getDictionary, isLocale, defaultLocale, type Locale } from "@/i18n";
+import { formatDecimal, formatNumber } from "@/lib/format";
 import type { Dictionary } from "@/i18n";
 import { destinationText } from "@/lib/destination-text";
 import { Sun, Clock, Compass, ExternalLink } from "lucide-react";
@@ -36,6 +37,7 @@ function formatDurationSec(seconds: number | null, t: Dictionary) {
 
 export default async function EclipseInfoPage({ params }: Props) {
   const { locale: localeParam } = await params;
+  const locale = (isLocale(localeParam) ? localeParam : defaultLocale) as Locale;
   const t = dictionaryFor(localeParam);
   const all = allCircumstances().filter((c) => c.visibility === "total");
 
@@ -75,7 +77,7 @@ export default async function EclipseInfoPage({ params }: Props) {
               <Sun className="h-4 w-4 text-navy" />
             </div>
             <p className="mt-2 font-display text-3xl font-semibold text-ink">
-              {eclipseFacts.magnitude.toFixed(3)}
+              {formatNumber(eclipseFacts.magnitude, locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
             </p>
             <p className="mt-1 text-xs text-muted">
               {t.eclipsePage.magnitudeNote}
@@ -90,7 +92,7 @@ export default async function EclipseInfoPage({ params }: Props) {
               <Compass className="h-4 w-4 text-gold-600" />
             </div>
             <p className="mt-2 font-display text-3xl font-semibold text-ink">
-              {eclipseFacts.pathWidthKm} km
+              {formatDecimal(eclipseFacts.pathWidthKm, locale)} km
             </p>
             <p className="mt-1 text-xs text-muted">{t.eclipsePage.widthNote}</p>
           </Card>

@@ -1,12 +1,12 @@
 "use client";
 
 import { eclipseFacts, totalityDestinations } from "@/lib/eclipse/destinations";
-import { formatDuration } from "@/lib/format";
+import { formatDuration, formatDecimal } from "@/lib/format";
 import { useLanguage } from "@/context/language-context";
 import { destinationText } from "@/lib/destination-text";
 
 export function StatsBand() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const longest = totalityDestinations()[0];
   const longestName = longest
     ? destinationText(t, longest.destination).name
@@ -26,7 +26,7 @@ export function StatsBand() {
     },
     {
       label: t.stats.width,
-      value: `${eclipseFacts.pathWidthKm} km`,
+      value: `${formatDecimal(eclipseFacts.pathWidthKm, locale)} km`,
       note: t.stats.widthLabel,
     },
     {

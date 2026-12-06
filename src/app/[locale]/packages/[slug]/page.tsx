@@ -14,7 +14,7 @@ import { getImage, imageCredit } from "@/data/images";
 import { staysForDestination } from "@/data/stays";
 import { availabilityFor } from "@/data/availability";
 import { circumstancesFor } from "@/lib/eclipse/destinations";
-import { formatDuration, formatMoney } from "@/lib/format";
+import { formatDuration, formatMoney, formatDegrees } from "@/lib/format";
 import { getDictionary, isLocale, type Locale } from "@/i18n";
 import { localePath } from "@/lib/locale-path";
 
@@ -92,7 +92,7 @@ export default async function PackageDetailPage({ params }: Props) {
     { label: t.packages.maximum, value: circumstances.localTimes.maximum },
     { label: t.packages.totalityEnds, value: circumstances.localTimes.thirdContact },
     { label: t.packages.lastContact, value: circumstances.localTimes.fourthContact },
-    { label: t.packages.sunAltitude, value: `${circumstances.sunAltitude.toFixed(0)}°` },
+    { label: t.packages.sunAltitude, value: `${formatDegrees(circumstances.sunAltitude, activeLocale)}°` },
   ];
 
   return (

@@ -9,8 +9,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { destinations, getDestination } from "@/data/destinations";
 import { getImage, imageCredit } from "@/data/images";
 import { circumstancesFor } from "@/lib/eclipse/destinations";
-import { getDictionary, isLocale, defaultLocale } from "@/i18n";
+import { getDictionary, isLocale, defaultLocale, type Locale } from "@/i18n";
 import { destinationDetail, destinationText } from "@/lib/destination-text";
+import { formatPercent, formatNumber, formatDegrees } from "@/lib/format";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -42,7 +43,7 @@ function formatTotality(seconds: number | null): string | null {
 
 export default async function ExplorerDetailPage({ params }: Props) {
   const { locale: localeParam, slug } = await params;
-  const locale = isLocale(localeParam) ? localeParam : defaultLocale;
+  const locale = (isLocale(localeParam) ? localeParam : defaultLocale) as Locale;
   const t = getDictionary(locale);
   const destination = getDestination(slug);
   if (!destination) notFound();
@@ -108,7 +109,7 @@ export default async function ExplorerDetailPage({ params }: Props) {
                     {t.map.partial} ·{" "}
                     {t.common.covered.replace(
                       "{percent}",
-                      (circumstances.obscuration * 100).toFixed(0),
+                      formatPercent(circumstances.obscuration, locale),
                     )}
                   </Badge>
                 )}
@@ -140,7 +141,7 @@ export default async function ExplorerDetailPage({ params }: Props) {
                     {t.destinationPage.magnitude}
                   </p>
                   <p className="mt-1 font-display text-2xl font-semibold">
-                    {circumstances.magnitude.toFixed(3)}
+                    {formatNumber(circumstances.magnitude, locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
                   </p>
                 </div>
                 <div className="rounded-xl border border-line px-4 py-4">
@@ -148,7 +149,7 @@ export default async function ExplorerDetailPage({ params }: Props) {
                     {t.destinationPage.diameterRatio}
                   </p>
                   <p className="mt-1 font-display text-2xl font-semibold text-ink">
-                    {circumstances.diameterRatio.toFixed(4)}
+                    {formatNumber(circumstances.diameterRatio, locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 })}
                   </p>
                 </div>
                 <div className="rounded-xl border border-line px-4 py-4">
@@ -156,7 +157,7 @@ export default async function ExplorerDetailPage({ params }: Props) {
                     {t.map.sunAltitude}
                   </p>
                   <p className="mt-1 font-display text-2xl font-semibold text-ink">
-                    {circumstances.sunAltitude.toFixed(0)}°
+                    {formatDegrees(circumstances.sunAltitude, locale)}°
                   </p>
                 </div>
               </div>

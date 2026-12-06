@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, SectionHeading } from "@/components/ui/card";
 import { totalityDestinations } from "@/lib/eclipse/destinations";
-import { formatDuration } from "@/lib/format";
+import { formatDuration, formatNumber, formatDegrees } from "@/lib/format";
 import { useLanguage } from "@/context/language-context";
 import { localePath } from "@/lib/locale-path";
 import { destinationText } from "@/lib/destination-text";
@@ -68,10 +68,10 @@ export function PathTable() {
                     {formatDuration(row.centralDurationSeconds) ?? t.common.partial}
                   </td>
                   <td className="px-5 py-4 font-mono text-sm text-muted">
-                    {row.magnitude.toFixed(3)}
+                    {formatNumber(row.magnitude, locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
                   </td>
                   <td className="px-5 py-4 font-mono text-sm text-muted">
-                    {row.sunAltitude.toFixed(1)}&deg;
+                    {formatDegrees(row.sunAltitude, locale, 1, 1)}&deg;
                   </td>
                 </tr>
                 );

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { destinations, Destination } from "@/data/destinations";
 import { circumstancesFor, totalityDestinations } from "@/lib/eclipse/destinations";
-import { formatDuration } from "@/lib/format";
+import { formatDuration, formatPercent, formatDegrees, formatNumber } from "@/lib/format";
 import { localePath } from "@/lib/locale-path";
 import { destinationText } from "@/lib/destination-text";
 import { useLanguage } from "@/context/language-context";
@@ -123,7 +123,7 @@ export function InteractiveMap({
       const durationSeconds = circ.centralDurationSeconds ?? 0;
       const formattedDuration = isTotal
         ? formatDuration(durationSeconds) ?? "—"
-        : `${(circ.obscuration * 100).toFixed(0)}% ${t.map.partial}`;
+        : `${formatPercent(circ.obscuration, locale)} ${t.map.partial}`;
 
       let categoryTag: "desert" | "coast" | "cultural" = "desert";
       if (
@@ -147,7 +147,7 @@ export function InteractiveMap({
         categoryTag,
       };
     });
-  }, [t]);
+  }, [t, locale]);
 
   const filteredDestinations = useMemo(() => {
     return destinationsData.filter((d) => {
@@ -500,7 +500,7 @@ export function InteractiveMap({
             <div class="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">
               <span class="text-gray-500">${t.map.maxTime}: <strong>${
                 dest.circumstances.localTimes.maximum ?? "—"
-              }</strong> · ${t.map.sunAltitude}: <strong>${dest.circumstances.sunAltitude.toFixed(0)}°</strong></span>
+              }</strong> · ${t.map.sunAltitude}: <strong>${formatDegrees(dest.circumstances.sunAltitude, locale)}°</strong></span>
               <a href="${localePath(locale, `/destinations/${dest.slug}`)}" class="text-indigo-900 font-semibold hover:underline">${t.map.viewDetails} &rarr;</a>
             </div>
           </div>
@@ -861,13 +861,13 @@ export function InteractiveMap({
                 <div className="rounded-lg bg-sand/50 p-2">
                   <p className="text-[0.65rem] text-muted uppercase">{t.map.sunAltitude}</p>
                   <p className="mt-0.5 font-mono font-medium text-ink">
-                    {selectedDestination.circumstances.sunAltitude.toFixed(0)}°
+                    {formatDegrees(selectedDestination.circumstances.sunAltitude, locale)}°
                   </p>
                 </div>
                 <div className="rounded-lg bg-sand/50 p-2">
                   <p className="text-[0.65rem] text-muted uppercase">{t.map.magnitude}</p>
                   <p className="mt-0.5 font-mono font-medium text-ink">
-                    {selectedDestination.circumstances.magnitude.toFixed(3)}
+                    {formatNumber(selectedDestination.circumstances.magnitude, locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
                   </p>
                 </div>
               </div>

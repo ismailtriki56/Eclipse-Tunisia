@@ -9,6 +9,7 @@ import { getImage } from "@/data/images";
 import { useLanguage } from "@/context/language-context";
 import { destinationText } from "@/lib/destination-text";
 import { localePath } from "@/lib/locale-path";
+import { formatPercent, formatDegrees } from "@/lib/format";
 
 function formatTotality(seconds: number | null): string | null {
   if (seconds === null) return null;
@@ -55,7 +56,7 @@ export function DestinationCard({
               {t.map.partial} ·{" "}
               {t.common.covered.replace(
                 "{percent}",
-                (circumstances.obscuration * 100).toFixed(0),
+                formatPercent(circumstances.obscuration, locale),
               )}
             </Badge>
           )}
@@ -92,7 +93,7 @@ export function DestinationCard({
               {t.map.sunAltitude}
             </dt>
             <dd className="mt-0.5 font-mono text-sm text-ink">
-              {circumstances.sunAltitude.toFixed(0)}°
+              {formatDegrees(circumstances.sunAltitude, locale)}°
             </dd>
           </div>
         </dl>
