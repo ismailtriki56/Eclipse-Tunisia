@@ -22,35 +22,41 @@ export function Hero() {
       <div className="absolute inset-0">
         <Image
           src={hero.url}
-          alt={hero.alt}
+          alt={t.hero.imageAlt ?? hero.alt}
           width={hero.width}
           height={hero.height}
           priority
           sizes="100vw"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover animate-slow-zoom"
+          style={{
+            animationDuration: "20s",
+            animationTimingFunction: "ease-in-out",
+            animationIterationCount: "infinite",
+            animationDirection: "alternate",
+          }}
         />
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(14,28,50,.82), rgba(14,28,50,.5) 48%, rgba(14,28,50,.08))",
+              "linear-gradient(90deg, rgba(14,28,50,.55), rgba(14,28,50,.35) 45%, rgba(14,28,50,.15) 65%, transparent)",
           }}
         />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-40">
+      <div className="relative container-premium pb-16 pt-32 sm:pb-20 sm:pt-40">
         <div className="max-w-3xl">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+          <p className="flex items-center gap-3 eyebrow">
             <span aria-hidden className="h-px w-10 bg-gold/70" />
             {t.hero.eyebrow}
           </p>
 
-          <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ivory text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 h1-premium text-ivory">
             {t.hero.headline}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/85 text-pretty sm:text-lg">
+          <p className="mt-6 max-w-2xl text-body-lg leading-relaxed text-ivory/85 text-pretty sm:text-xl">
             {subheadline}
           </p>
 

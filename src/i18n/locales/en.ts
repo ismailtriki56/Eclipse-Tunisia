@@ -46,6 +46,7 @@
     seconds: "sec",
     complete:
       "The eclipse has passed. The published circumstances remain accurate as a record of what was observed.",
+    imageAlt: "The Sun's golden corona and streamers during a total solar eclipse, with the eclipsed sun on the right third.",
   },
   stats: {
     longest: "Longest totality in Tunisia",
@@ -126,6 +127,7 @@
     pendingVerification: "Verification pending",
     illustrativePriceNote:
       "Illustrative planning price, two sharing, international flights excluded.",
+    waitlist: "Join waiting list",
   },
   packages: {
     title: "Eclipse Packages - Illustrative Tunisia Trip Outlines",
@@ -177,8 +179,10 @@
     availabilitySoldOut: "Sold out",
     variant: "Viewing base",
     nightsLabel: "nights",
+    dayExperience: "Day experience",
     bestFor: "Best for",
     highlights: "Highlights",
+    longestTotality: "Longest totality",
     noHotels:
       "Hotel verification for this base is pending. We do not display unverified properties.",
     photoPlaceholderNote:

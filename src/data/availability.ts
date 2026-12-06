@@ -12,11 +12,11 @@ export interface PackageAvailability {
  * inventory and must never be presented as a guaranteed room or seat.
  */
 export const availability: Record<string, AvailabilityStatus> = {
-  "mahdia-signature": "open",
+  "mahdia-signature": "limited",
   "djerba-total-totality": "limited",
   "sahara-eclipse-oasis": "open",
   "eclipse-breakfast": "open",
-  "sfax-signature": "limited",
+  "sfax-signature": "sold_out",
   "kerkennah-island-escape": "open",
 };
 

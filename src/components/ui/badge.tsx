@@ -7,7 +7,15 @@ export function Badge({
   className,
 }: {
   children: ReactNode;
-  tone?: "neutral" | "total" | "partial" | "sample" | "outline" | "limited" | "soldOut";
+  tone?:
+    | "neutral"
+    | "total"
+    | "partial"
+    | "sample"
+    | "outline"
+    | "limited"
+    | "soldOut"
+    | "waitlist";
   className?: string;
 }) {
   const tones: Record<string, string> = {
@@ -16,13 +24,14 @@ export function Badge({
     partial: "bg-gold-100 text-gold-600",
     sample: "bg-danger/10 text-danger",
     outline: "border border-line-strong text-muted",
-    limited: "bg-gold-100 text-gold-600",
-    soldOut: "bg-navy/10 text-muted line-through decoration-muted/40",
+    limited: "bg-[#D9A94F] text-navy",
+    soldOut: "bg-[#B4432F] text-white uppercase tracking-[0.14em]",
+    waitlist: "border border-navy text-navy hover:bg-navy/5",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-1.5 rounded-[2px] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em]",
         tones[tone],
         className,
       )}

@@ -46,6 +46,7 @@
     seconds: "s",
     complete:
       "L'éclipse est passée. Les circonstances publiées restent exactes comme archive de ce qui a été observé.",
+    imageAlt: "La couronne dorée du Soleil et ses jets lors d'une éclipse totale, avec le Soleil éclipsé sur le tiers droit.",
   },
   stats: {
     longest: "Plus longue totalité en Tunisie",
@@ -126,6 +127,7 @@
     pendingVerification: "Vérification en cours",
     illustrativePriceNote:
       "Prix indicatif de planification, deux personnes partageant, vols internationaux exclus.",
+    waitlist: "Rejoindre la liste d'attente",
   },
   packages: {
     title: "Séjours éclipse - Programmes illustratifs en Tunisie",
@@ -177,8 +179,10 @@
     availabilitySoldOut: "Complet",
     variant: "Base d'observation",
     nightsLabel: "nuits",
+    dayExperience: "Expérience jour",
     bestFor: "Idéal pour",
     highlights: "Points forts",
+    longestTotality: "Totalité la plus longue",
     noHotels:
       "La vérification des hôtels pour cette base est en cours. Nous n'affichons pas d'établissements non vérifiés.",
     photoPlaceholderNote:

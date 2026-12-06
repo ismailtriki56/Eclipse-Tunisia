@@ -10,15 +10,15 @@ type Variant = "primary" | "secondary" | "ghost" | "inverse" | "outline" | "gold
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium tracking-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-[2px] font-medium tracking-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-navy text-ivory shadow-sm hover:bg-navy-800 hover:shadow-md active:translate-y-px",
+    "bg-gold text-navy shadow-sm hover:bg-gold-600 hover:text-ivory",
   secondary:
     "border border-line-strong bg-paper text-navy hover:border-navy hover:text-navy",
   ghost: "text-navy hover:bg-black/5",
-  inverse: "bg-gold text-navy hover:bg-gold-600 hover:text-ivory shadow-sm",
+  inverse: "bg-navy text-ivory hover:bg-navy-800 hover:text-gold shadow-sm",
   outline:
     "border border-ivory/50 text-ivory hover:border-gold hover:text-gold",
   gold: "bg-gold text-navy hover:bg-gold-600 hover:text-ivory shadow-sm",

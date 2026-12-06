@@ -34,6 +34,85 @@
 
   --shadow-card: 0 1px 2px rgb(31 53 86 / 0.04), 0 12px 32px -14px rgb(31 53 86 / 0.14);
   --shadow-lift: 0 2px 4px rgb(31 53 86 / 0.05), 0 24px 48px -22px rgb(31 53 86 / 0.24);
+
+  /* Design tokens for premium boutique feel */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Spacing tokens */
+  --space-section-desktop: 90px;
+  --space-section-mobile: 56px;
+  --space-container-max: 1280px;
+
+  /* Typography tokens */
+  --text-h1-desktop: clamp(48px, 5vw, 84px);
+  --text-h1-mobile: clamp(36px, 8vw, 44px);
+  --text-section-title: clamp(44px, 4vw, 56px);
+  --text-eyebrow: 12px;
+  --text-body-lg: 18px;
+  --text-caption: 10px;
+}
+
+@layer utilities {
+  .container-premium {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
+  }
+
+  .section-spacing {
+    @apply py-[56px] sm:py-[90px];
+  }
+
+  .section-title {
+    @apply font-display text-[44px] font-semibold tracking-tight sm:text-[56px];
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.28em] text-gold-600;
+  }
+
+  .h1-premium {
+    @apply font-display font-semibold leading-[1.05] tracking-tight text-balance;
+    font-size: clamp(48px, 5vw, 84px);
+  }
+
+  .h1-premium-mobile {
+    @apply font-display font-semibold leading-[1.05] tracking-tight text-balance;
+    font-size: clamp(40px, 8vw, 44px);
+  }
+
+  .text-gold-hairline {
+    @apply border-b border-gold/30;
+  }
+
+  .stats-band-number {
+    @apply font-display font-semibold tracking-tight text-gold;
+    font-size: clamp(36px, 4vw, 42px);
+  }
+
+  .card-premium {
+    @apply rounded-[4px] border border-line bg-paper shadow-[0_18px_40px_rgba(31,53,86,.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(31,53,86,.12)];
+  }
+
+  .btn-premium {
+    @apply rounded-[2px] font-medium tracking-tight transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-gold text-navy hover:bg-gold-600 hover:text-ivory shadow-sm;
+  }
+
+  .btn-primary-dark {
+    @apply bg-gold text-navy hover:bg-gold-600 hover:text-ivory shadow-sm;
+  }
+
+  .btn-outline-light {
+    @apply border border-ivory/50 text-ivory hover:border-gold hover:text-gold;
+  }
+
+  .btn-outline-dark {
+    @apply border border-navy text-navy hover:border-gold hover:text-gold;
+  }
 }
 
 html {
