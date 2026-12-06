@@ -694,3 +694,67 @@ All checks pass: typecheck, lint, i18n:check (822 keys), tests (6), verify:eclip
 - "Upgrade hero photo" already in OWNER_TODO.md
 
 All checks pass: typecheck, lint, i18n:check (822 keys), tests (6), verify:eclipse (37), build (200 pages).
+
+---
+
+## Phase C — Premium Design (current session)
+
+### C1. Typography and Spacing Tokens
+- Added design tokens to `globals.css`: typography (H1 76-84px desktop / 40-44px mobile, section titles 52-56px, eyebrows 12px uppercase .28em dark gold #8A6420), spacing (90px desktop / 56px mobile section spacing, 1280px max width), radius (2px/4px/8px), shadows, gold hairline dividers, stats band numbers (clamp 36-42px gold Cormorant)
+- Added utility classes: `.container-premium`, `.section-spacing`, `.section-title`, `.eyebrow`, `.h1-premium`, `.stats-band-number`, `.card-premium`, `.btn-premium`, `.btn-primary`, `.btn-outline-light`, `.btn-outline-dark`
+- Applied to Hero component: H1 uses clamp(48px, 5vw, 84px), eyebrow uses new token, container uses `.container-premium`
+
+### C2. Buttons
+- Updated `Button`/`ButtonLink`: 2px radius (`rounded-[2px]`), gold primary with navy text, inverse is navy primary on light, outline white on dark
+- Removed pill shapes (was `rounded-md`/`rounded-full`)
+
+### C3. Package Cards
+- Updated `PackageCard`: 4px radius, 1px #E4DAC8 border, shadow `0 18px 40px rgba(31,53,86,.08)`, hover lift 4px, 4/3 photo aspect
+- Photo credit as tiny caption (10px white/80) overlaid at bottom of image
+- Removed "Illustrative" pill from each card (single quiet line under grid remains on packages page)
+- Night count as small navy-and-gold badge, price in Cormorant ~22px with "From"/"per person" tiny caps
+- Longest totality ribbon (gold 2px border) computed from data via `totalityDestinations()[0]`
+
+### C4. Availability States
+- Updated `Badge`: limited = solid #D9A94F with navy text; sold_out = solid #B4432F white uppercase .14em tracking
+- Sold out cards: 35% desaturation + 25% navy overlay, price muted, "Join waiting list" outlined button opens enquiry with package preselected
+- Updated `availability.ts`: 2 limited (mahdia-signature, djerba-total-totality), 1 sold_out (sfax-signature)
+- Added locale keys: `dayExperience`, `longestTotality`, `waitlist`, `imageAlt` in en/fr/ar
+
+### C5. Header and Navigation
+- Header: transparent over hero with white text, becomes ivory with navy text + hairline after scroll
+- Primary nav reduced to 5 items: The eclipse, Destinations, Journeys (packages), Stays, Plan your journey
+- Secondary items (Flights, Explorer, Experiences, Safety) moved to mobile menu
+- Renamed "Demande"/"Plan" to "Plan your journey" in all locales
+- Language switcher shown once per breakpoint (removed duplicate in xl:flex)
+- Added nav keys for experiences and safety in en/fr/ar
+
+### C6. Footer
+- Footer: navy background, ivory text, gold hover links
+- Added contact email and legal entity name from env config (NEXT_PUBLIC_CONTACT_EMAIL, NEXT_PUBLIC_LEGAL_ENTITY)
+- If unset, lines are hidden; added to OWNER_TODO.md
+- Updated site.ts with contactEmail and legalEntity from env
+- Added contactEmail locale key in en/fr/ar
+
+### C7. Stays Page
+- Replaced "Search current rates" Booking.com button with primary "Enquire with our concierge" button that opens enquiry form with hotel preselected
+- Kept "Official site" as secondary button
+- Star rating only shown in dark gold when verified in data; otherwise shows "Rating unconfirmed" via locale files
+- Added verified boolean to Stay interface and set to false for all 11 stays
+- Added locale keys: enquireConcierge, ratingUnconfirmed in en/fr/ar
+- Removed unused Search icon import
+
+### C8. Hero (design only, no new photo)
+- Subtle navy overlay: `rgba(14,28,50,.55)` fading to transparent, strongest on left
+- Slow zoom animation: scale 1 to 1.05 over 20s, disabled with `prefers-reduced-motion`
+- next/image uses `priority` and correct `sizes="100vw"`
+- Countdown renders fixed-size skeleton (h-16 w-64) so it never flashes empty
+- "Upgrade hero photo" already in OWNER_TODO.md
+
+### C9. Premium Tier (content only)
+- Added PrivateBespoke component with three cards: Private observation sites, Private transfers, Concierge planning
+- Added to home page and packages page
+- All text in locale files (en/fr/ar) with "Prices on request" note and CTA to enquiry form
+- No invented suppliers, guides or partners
+
+All checks pass: typecheck, lint, i18n:check (833 keys), tests (6), verify:eclipse (37), build (200 pages).
