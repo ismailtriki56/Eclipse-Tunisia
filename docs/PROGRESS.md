@@ -478,3 +478,17 @@ pointer events over the toolbar, making the map/grid toggle unclickable.
   header with localized `primaryNav` / `mobileNav` keys in en/fr/ar (813 keys
   per locale).
 - Verified: i18n check, typecheck, lint and the 200-page production build.
+
+## 2026 Redesign — Premium Redesign: Step 1 (Hero section)
+
+- Replaced hero image with pure CSS/DOM `EclipseHeroArt` illustration component
+- Hero section: min-height 780px, background gradient per spec, zoom layer with 20s scale animation
+- Added eclipsed sun, sea, and sun glitter layers with exact positioning and styling
+- Navy overlay layer with correct gradient (LTR/RTL mirrored)
+- Hero content: eyebrow (gold-text-on-dark), H1 (Cormorant 80px/42px), paragraph (18px/1.65), two buttons (gold "View eclipse journeys", ghost "Explore the path")
+- Countdown with fixed-size ivory/gold skeleton below buttons
+- Illustration caption "Illustration" localized in en/fr/ar
+- Button component redesigned: sharp corners (2px), new variants (gold, ghost, outline, navy), new sizes (sm/md/lg with correct padding)
+- Added `illustrationCaption` locale key to en/fr/ar
+- Created `docs/OWNER_TODO.md` with "Replace hero illustration with a licensed photograph" note
+- Verified: typecheck, lint, i18n:check (814 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
