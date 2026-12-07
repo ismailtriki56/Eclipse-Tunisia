@@ -383,7 +383,7 @@ export default async function PackageDetailPage({ params }: Props) {
                 {t.common.backToPackages}
               </ButtonLink>
               <ButtonLink href="/plan" variant="ghost">
-                {t.footer.itinerary}
+                {t.footer.requestQuote}
               </ButtonLink>
             </div>
           </div>

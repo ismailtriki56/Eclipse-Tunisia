@@ -6,12 +6,10 @@
   },
   nav: {
     eclipse: "L'éclipse",
-    explorer: "Explorateur",
     destinations: "Destinations",
-    packages: "Séjours",
+    journeys: "Voyages",
     stays: "Hôtels",
-    flights: "Vols",
-    plan: "Demande",
+    plan: "Planifier votre voyage",
   },
   header: {
     planTrip: "Demander un devis",
@@ -21,6 +19,7 @@
     closeMenu: "Fermer le menu",
     openMenu: "Ouvrir le menu",
     home: "accueil",
+    logo: "Eclipse Tunisia",
   },
   language: {
     label: "Langue",
@@ -592,16 +591,15 @@
   footer: {
     theEclipse: "L'éclipse",
     howEclipseWorks: "Comment fonctionne l'éclipse",
-    morningTimeline: "La chronologie du matin",
     explorer: "Explorateur d'éclipse",
     destinations: "Destinations",
-    plan: "Demande",
-    packages: "Séjours éclipse",
+    safety: "Sécurité d'observation",
+    plan: "Plan",
+    journeys: "Voyages",
     stays: "Hôtels",
     flights: "Vols",
-    itinerary: "Demander un devis",
+    requestQuote: "Demander un devis",
     experiences: "Expériences",
-    safety: "Sécurité d'observation",
     about: "À propos",
     aboutUs: "À propos d'Éclipse Tunisie",
     contact: "Contact",
@@ -611,10 +609,12 @@
       "L'éclipse totale de 2027, du Sahara au golfe de Tunis. Chaque valeur astronomique est calculée à partir du catalogue NASA GSFC.",
     illustrative:
       "Séjours, prix et campagnes sont illustratifs, pas des offres en direct. Les liens hôtels et vols mènent à des sites tiers indépendants.",
-    copyright:
-      "Éclipse Tunisie. Les informations d'observation doivent toujours être confirmées auprès des sources officielles.",
+    copyright: "Éclipse Tunisie.",
+    officialSources: "Les informations d'observation doivent toujours être confirmées auprès des sources officielles.",
     dataSource: "Référence des données astronomiques",
     nasa: "Catalogue d'éclipses NASA GSFC",
+    contactEmail: "Contact",
+    legalEntity: "Entité légale",
   },
   flights: {
     title: "Vols vers la Tunisie - Aéroports pour l'éclipse 2027",

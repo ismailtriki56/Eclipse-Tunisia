@@ -6,12 +6,10 @@
   },
   nav: {
     eclipse: "الكسوف",
-    explorer: "المستكشف",
     destinations: "الوجهات",
-    packages: "العروض",
+    journeys: "الرحلات",
     stays: "الإقامة",
-    flights: "الرحلات",
-    plan: "الطلب",
+    plan: "خطط لرحلتك",
   },
   header: {
     planTrip: "اطلب عرض سعر",
@@ -21,6 +19,7 @@
     closeMenu: "إغلاق القائمة",
     openMenu: "فتح القائمة",
     home: "الرئيسية",
+    logo: "Eclipse Tunisia",
   },
   language: {
     label: "اللغة",
@@ -584,16 +583,15 @@
   footer: {
     theEclipse: "الكسوف",
     howEclipseWorks: "كيف يحدث الكسوف",
-    morningTimeline: "الجدول الزمني الصباحي",
     explorer: "مستكشف الكسوف",
     destinations: "الوجهات",
-    plan: "الطلب",
-    packages: "عروض الكسوف",
+    safety: "سلامة المشاهدة",
+    plan: "التخطيط",
+    journeys: "الرحلات",
     stays: "الإقامة",
     flights: "الرحلات",
-    itinerary: "اطلب عرض سعر",
+    requestQuote: "اطلب عرض سعر",
     experiences: "التجارب",
-    safety: "سلامة المشاهدة",
     about: "عن الموقع",
     aboutUs: "عن إيكليبس تونس",
     contact: "اتصل بنا",
@@ -603,10 +601,12 @@
       "كسوف 2027 الكلي، من الصحراء إلى خليج تونس. كل رقم فلكي محسوب من كتالوج NASA GSFC.",
     illustrative:
       "العروض والأسعار والحملات توضيحية وليست عروضاً حية. روابط الفنادق والرحلات تقود إلى مواقع خارجية مستقلة.",
-    copyright:
-      "إيكليبس تونس. يجب دائماً تأكيد معلومات مشاهدة الكسوف من المصادر الرسمية.",
+    copyright: "إيكليبس تونس.",
+    officialSources: "يجب دائماً تأكيد معلومات مشاهدة الكسوف من المصادر الرسمية.",
     dataSource: "مرجع البيانات الفلكية",
     nasa: "كتالوج كسوف NASA GSFC",
+    contactEmail: "اتصل بنا",
+    legalEntity: "الكيان القانوني",
   },
   flights: {
     title: "الرحلات إلى تونس - مطارات كسوف 2027",

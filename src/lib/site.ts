@@ -14,11 +14,9 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/eclipse", label: "The Eclipse" },
-  { href: "/explorer", label: "Explorer" },
-  { href: "/destinations", label: "Destinations" },
-  { href: "/packages", label: "Packages" },
-  { href: "/stays", label: "Stays" },
-  { href: "/flights", label: "Flights" },
-  { href: "/plan", label: "Plan" },
+  { href: "/eclipse" },
+  { href: "/destinations" },
+  { href: "/packages" },
+  { href: "/stays" },
+  { href: "/plan" },
 ] as const;

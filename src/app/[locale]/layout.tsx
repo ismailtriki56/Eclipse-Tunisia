@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Cairo } from "next/font/google";
 import "../globals.css";
-import { SiteHeader } from "@/components/layout/site-header";
+import { HeaderWrapper } from "@/components/layout/header-wrapper";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { site } from "@/lib/site";
 import { LanguageProvider } from "@/context/language-context";
@@ -107,7 +107,7 @@ export default async function LocaleLayout({
           >
             {t.common.skipToContent}
           </a>
-          <SiteHeader />
+          <HeaderWrapper />
           <main id="main" className="flex-1">
             {children}
           </main>

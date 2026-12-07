@@ -14,20 +14,19 @@ export function SiteFooter() {
       title: t.footer.theEclipse,
       links: [
         { href: "/eclipse", label: t.footer.howEclipseWorks },
-        { href: "/eclipse#timeline", label: t.footer.morningTimeline },
         { href: "/explorer", label: t.footer.explorer },
         { href: "/destinations", label: t.footer.destinations },
+        { href: "/safety", label: t.footer.safety },
       ],
     },
     {
       title: t.footer.plan,
       links: [
-        { href: "/packages", label: t.footer.packages },
+        { href: "/packages", label: t.footer.journeys },
         { href: "/stays", label: t.footer.stays },
         { href: "/flights", label: t.footer.flights },
-        { href: "/plan", label: t.footer.itinerary },
-        { href: "/experiences", label: t.footer.experiences },
-        { href: "/safety", label: t.footer.safety },
+        { href: "/plan", label: t.footer.requestQuote },
+        { href: "/experiences", label: t.footer.experiences, conditional: true },
       ],
     },
     {
@@ -41,55 +40,89 @@ export function SiteFooter() {
     },
   ];
 
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+  const legalEntity = process.env.NEXT_PUBLIC_LEGAL_ENTITY;
+
   return (
-    <footer className="mt-auto bg-navy text-ivory">
-      <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_repeat(3,1fr)]">
-          <div>
-            <Logo className="[&_span:last-child]:text-white" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/70">
+    <footer
+      className="bg-navy text-[var(--color-footer-text)]"
+      style={{ padding: "72px 0 40px" }}
+      role="contentinfo"
+    >
+      <div className="mx-auto w-full max-w-[1280px] px-10">
+        <div className="grid gap-[40px] grid-cols-1 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div className="max-w-[300px]">
+            <Logo className="text-white" />
+            <style jsx>{`
+              .logo-link {
+                font-size: 28px;
+              }
+            `}</style>
+            <p className="mt-4 text-[14px] leading-[1.7] text-[var(--color-footer-text)]">
               {t.footer.tagline}
-            </p>
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-ivory/45">
-              {t.footer.illustrative}
             </p>
           </div>
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+              <h3
+                className="eyebrow"
+                style={{ color: "var(--color-gold)" }}
+              >
                 {column.title}
               </h3>
-              <ul className="mt-4 space-y-2.5">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={localePath(locale, link.href)}
-                      className="text-sm text-ivory/70 transition-colors hover:text-gold"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+              <ul className="mt-4 space-y-3" style={{ lineHeight: "2.1" }}>
+                {column.links.map((link) => {
+                  if (link.conditional && !process.env.NEXT_PUBLIC_EXPERIENCES_ENABLED) {
+                    return null;
+                  }
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={localePath(locale, link.href)}
+                        className="text-[14px] text-[var(--color-footer-text)]/80 transition-colors duration-200 hover:text-gold"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-ivory/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {site.copyrightYear} {t.footer.copyright}
-          </p>
-          <p>
-            {t.footer.dataSource}:{" "}
-            <a
-              href={site.nasaEclipseUrl}
-              className="underline underline-offset-2 hover:text-gold"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.footer.nasa}
-            </a>
-          </p>
+        <div
+          className="mt-[48px] pt-[24px] border-t"
+          style={{
+            borderColor: "rgba(217, 169, 79, 0.35)",
+          }}
+        >
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[12px] text-[#C9BFA8]">
+              &copy; {site.copyrightYear} {t.footer.copyright} {t.footer.officialSources}
+            </p>
+            <div className="flex flex-wrap items-center gap-4 text-[12px] text-[#C9BFA8]">
+              {contactEmail && (
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="underline underline-offset-2 hover:text-gold transition-colors"
+                >
+                  {t.footer.contactEmail}: {contactEmail}
+                </a>
+              )}
+              {legalEntity && (
+                <span>{legalEntity}</span>
+              )}
+              <a
+                href={site.nasaEclipseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-gold transition-colors"
+              >
+                {t.footer.dataSource}: {t.footer.nasa}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

@@ -6,12 +6,19 @@ import { cn } from "@/lib/cn";
 import { useLanguage } from "@/context/language-context";
 import { localePath } from "@/lib/locale-path";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   const { locale, t } = useLanguage();
   return (
     <Link
       href={localePath(locale, "/")}
       className={cn("inline-flex items-center gap-2.5", className)}
+      style={style}
       aria-label={`${site.name} ${t.header.home}`}
     >
       <span

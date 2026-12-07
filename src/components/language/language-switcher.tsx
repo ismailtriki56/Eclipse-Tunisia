@@ -4,7 +4,11 @@ import { useLanguage } from "@/context/language-context";
 import { localeLabels, locales } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({
+  className,
+}: {
+  className?: string;
+}) {
   const { locale, setLocale, t } = useLanguage();
   const fullNames = {
     en: t.language.enFull,
@@ -14,7 +18,10 @@ export function LanguageSwitcher() {
 
   return (
     <div
-      className="flex items-center gap-1 rounded-md border border-line bg-white/70 px-1 py-1 text-xs shadow-sm"
+      className={cn(
+        "flex items-center gap-1 rounded-md border border-line bg-white/70 px-1 py-1 text-xs shadow-sm",
+        className
+      )}
       role="group"
       aria-label={t.language.label}
     >
