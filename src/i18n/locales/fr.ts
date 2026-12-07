@@ -126,6 +126,9 @@
     pendingVerification: "Vérification en cours",
     illustrativePriceNote:
       "Prix indicatif de planification, deux personnes partageant, vols internationaux exclus.",
+    dayExperience: "Expérience jour",
+    fromPerPerson: "À PARTIR DE · PAR PERSONNE",
+    viewItinerary: "Voir l'itinéraire",
   },
   packages: {
     title: "Séjours éclipse - Programmes illustratifs en Tunisie",
@@ -183,6 +186,9 @@
       "La vérification des hôtels pour cette base est en cours. Nous n'affichons pas d'établissements non vérifiés.",
     photoPlaceholderNote:
       "Aucune photographie d'hôtel libre de droits n'a encore été fournie ; un visuel neutre est affiché.",
+    longestTotality: "Totalité la plus longue",
+    joinWaitlist: "Rejoindre la liste d'attente",
+    viewItinerary: "Voir l'itinéraire",
   },
   form: {
     title: "Demander un devis",

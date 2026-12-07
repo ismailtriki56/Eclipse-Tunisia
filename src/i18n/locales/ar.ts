@@ -126,6 +126,9 @@
     pendingVerification: "قيد التحقق",
     illustrativePriceNote:
       "سعر تخطيطي توضيحي، لشخصين يتشاركان، دون الرحلات الدولية.",
+    dayExperience: "تجربة يوم",
+    fromPerPerson: "مِنْ · لِكُلِّ شَخْص",
+    viewItinerary: "عرض المسار",
   },
   packages: {
     title: "عروض الكسوف - برامج توضيحية في تونس",
@@ -183,6 +186,9 @@
       "التحقق من فنادق هذه القاعدة قيد الإجراء. لا نعرض منشآت غير موثّقة.",
     photoPlaceholderNote:
       "لم تُقدَّم بعد صورة فندق آمنة الترخيص، لذا تُعرض صورة محايدة.",
+    longestTotality: "أطول كسوف كلي",
+    joinWaitlist: "انضم لقائمة الانتظار",
+    viewItinerary: "عرض المسار",
   },
   form: {
     title: "اطلب عرض سعر",

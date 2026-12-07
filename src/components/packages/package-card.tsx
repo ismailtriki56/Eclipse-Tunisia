@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { getImage, imageCredit } from "@/data/images";
 import { getDestination } from "@/data/destinations";
 import type { TravelPackage } from "@/data/packages";
 import { formatDuration, formatMoney } from "@/lib/format";
-import { circumstancesFor } from "@/lib/eclipse/destinations";
+import { circumstancesFor, totalityDestinations } from "@/lib/eclipse/destinations";
 import { availabilityFor } from "@/data/availability";
 import { useLanguage } from "@/context/language-context";
 import { localePath } from "@/lib/locale-path";
@@ -26,83 +25,114 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
   const status = availabilityFor(pkg.slug);
   const href = localePath(locale, `/packages/${pkg.slug}`);
 
+  // Check if this package has the longest totality
+  const longest = totalityDestinations()[0];
+  const isLongest = longest?.destination.slug === pkg.destinationSlug;
+
+  // Night count label
+  const nightCount = pkg.nights === 0 ? t.common.dayExperience : 
+    `${pkg.nights} ${pkg.nights === 1 ? t.common.night : t.common.nights}`;
+
   return (
-    <article className="group relative z-0 flex flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-      <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-        <Image
-          src={asset.url}
-          alt={asset.alt}
-          width={asset.width}
-          height={asset.height}
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          <Badge tone="total">
-            {pkg.nights} {pkg.nights === 1 ? t.common.night : t.common.nights}
-          </Badge>
-          <Badge tone="sample">{t.common.illustrative}</Badge>
-        </div>
-        {status === "sold_out" ? (
-          <div className="absolute right-3 top-3">
-            <Badge tone="soldOut">{t.availability.sold_out}</Badge>
-          </div>
-        ) : status === "limited" ? (
-          <div className="absolute right-3 top-3">
-            <Badge tone="limited">{t.availability.limited}</Badge>
-          </div>
-        ) : null}
+    <article
+      className={`
+        card-premium relative overflow-hidden
+        ${isLongest ? "border-2 border-[var(--color-gold)]" : ""}
+        ${status === "sold_out" ? "opacity-90" : ""}
+      `}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+        {asset.url ? (
+          <Image
+            src={asset.url}
+            alt={asset.alt}
+            width={asset.width}
+            height={asset.height}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+            className={`
+              h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]
+              ${status === "sold_out" ? "sold-out-image" : ""}
+            `}
+          />
+        ) : (
+          <div className="h-full w-full" style={{
+            background: "linear-gradient(135deg, #e4dac8 0%, #f7f1e5 50%, #e4dac8 100%)"
+          }} />
+        )}
+
+        {/* Photo credit overlay */}
+        {asset.url && (
+          <span className="photo-credit-overlay">
+            {imageCredit(asset)}
+          </span>
+        )}
+
+        {/* Longest totality ribbon */}
+        {isLongest && (
+          <span className="longest-totality-ribbon">
+            {t.packages.longestTotality}
+          </span>
+        )}
+
+        {/* Limited badge */}
+        {status === "limited" && (
+          <span className="limited-badge">
+            {t.availability.limited}
+          </span>
+        )}
+
+        {/* Sold out badge */}
+        {status === "sold_out" && (
+          <span className="sold-out-badge">
+            {t.availability.sold_out}
+          </span>
+        )}
+
+        {/* Sold out overlay on image */}
+        {status === "sold_out" && (
+          <div className="sold-out-overlay" aria-hidden="true" />
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold-600">
-          {text?.tagline ?? pkg.kicker}
+      <div className="flex flex-1 flex-col p-[26px]">
+        {/* Label line: night count + place */}
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <span className="text-navy font-bold">{nightCount}</span>
+          <span className="text-[var(--color-dark-gold)] ml-2">{text?.tagline ?? pkg.kicker}</span>
         </p>
-        <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-ink">
+
+        {/* Title */}
+        <h3 className="mt-2 card-title text-ink">
           <Link href={href} className="after:absolute after:inset-0">
             {text?.name ?? pkg.name}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+
+        {/* Description */}
+        <p className="mt-3 text-[14px] leading-[1.6] text-[var(--color-body-muted)] line-clamp-3">
           {(text?.summary ?? pkg.summary).replace(
             "{duration}",
             duration ?? t.common.partial,
           )}
         </p>
 
-        <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
+        {/* Price and button section */}
+        <div className="mt-auto pt-[18px] border-t border-[var(--color-line)] flex items-end justify-between gap-4">
           <div>
-            <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted">
-              {t.common.totalityAtBase}
-            </dt>
-            <dd className="mt-0.5 font-mono text-sm text-ink">
-              {duration ?? t.common.partial}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted">
-              {t.common.from}
-            </dt>
-            <dd className="mt-0.5 font-display text-lg font-semibold text-ink">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.2em]" style={{ color: "#6B5A3A" }}>
+              {t.common.fromPerPerson}
+            </p>
+            <p className="mt-1 price-display text-navy" style={{ color: status === "sold_out" ? "var(--color-muted-gray)" : "inherit" }}>
               {formatMoney(pkg.basePricePerPerson, pkg.currency)}
-              <span className="ml-1 font-sans text-[0.65rem] font-medium uppercase tracking-wider text-muted">
-                {t.common.perPerson}
-              </span>
-            </dd>
+            </p>
           </div>
-        </dl>
-
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <p className="text-[0.7rem] text-muted">
-            {t.common.photoCredit}: {imageCredit(asset)}
-          </p>
           <ButtonLink
-            href={`/packages/${pkg.slug}`}
-            variant="outline"
+            href={href}
+            variant={status === "sold_out" ? "outline" : "navy"}
             size="sm"
-            className="relative z-10 shrink-0"
+            className="shrink-0"
           >
-            {t.common.viewOutline}
+            {status === "sold_out" ? t.packages.joinWaitlist : t.common.viewItinerary}
           </ButtonLink>
         </div>
       </div>

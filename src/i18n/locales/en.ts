@@ -126,6 +126,9 @@
     pendingVerification: "Verification pending",
     illustrativePriceNote:
       "Illustrative planning price, two sharing, international flights excluded.",
+    dayExperience: "Day experience",
+    fromPerPerson: "FROM · PER PERSON",
+    viewItinerary: "View itinerary",
   },
   packages: {
     title: "Eclipse Packages - Illustrative Tunisia Trip Outlines",
@@ -183,6 +186,9 @@
       "Hotel verification for this base is pending. We do not display unverified properties.",
     photoPlaceholderNote:
       "Licence-safe hotel photography has not been supplied yet, so a neutral placeholder is shown.",
+    longestTotality: "Longest totality",
+    joinWaitlist: "Join waiting list",
+    viewItinerary: "View itinerary",
   },
   form: {
     title: "Request a quote",
