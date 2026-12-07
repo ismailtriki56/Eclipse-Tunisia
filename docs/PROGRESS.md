@@ -492,3 +492,18 @@ pointer events over the toolbar, making the map/grid toggle unclickable.
 - Added `illustrationCaption` locale key to en/fr/ar
 - Created `docs/OWNER_TODO.md` with "Replace hero illustration with a licensed photograph" note
 - Verified: typecheck, lint, i18n:check (814 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
+
+## 2026 Redesign — Premium Redesign: Step 2 (Header)
+
+- Header: absolute over hero, height 92px, z-index above everything
+- Left: logo "Eclipse Tunisia" in Cormorant 26px, letter-spacing .04em, white
+- Centre nav: 5 items (The Eclipse, Destinations, Journeys, Stays, Plan your journey), white 14px, letter-spacing .06em, gap 34px, hover gold
+- Right: language switcher (12px, letter-spacing .18em, white) + gold "Request a quote" button (small variant, 12px 20px)
+- Scroll behavior: after 40px becomes fixed, ivory bg, navy text/logo, 1px hairline border #E4DAC8
+- Inner pages start in ivory state (no hero)
+- Mobile (< 820px): collapsible accessible menu with aria-expanded, focus trap, Escape closes
+- Moved Flights, Explorer, Experiences, Safety to footer
+- Updated locale keys for nav labels (renamed "Demande"/"Plan" to "Plan your journey" equivalents)
+- Footer restructured: 4 columns (1.4fr 1fr 1fr 1fr), new link groups, bottom row with copyright + official sources line
+- Added contact email and legal entity from env/config (hidden if unset)
+- Verified: typecheck, lint, i18n:check (815 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
