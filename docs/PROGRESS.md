@@ -507,3 +507,12 @@ pointer events over the toolbar, making the map/grid toggle unclickable.
 - Footer restructured: 4 columns (1.4fr 1fr 1fr 1fr), new link groups, bottom row with copyright + official sources line
 - Added contact email and legal entity from env/config (hidden if unset)
 - Verified: typecheck, lint, i18n:check (815 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
+
+## 2026 Redesign — Premium Redesign: Step 3 (Stats Band)
+
+- Stats band: navy #1F3556 background, padding 56px 0, 4 equal columns (1 on mobile), centred
+- Numbers: Cormorant 42px gold (stats-number utility)
+- Captions: 13px, color #EDE4D0, margin-top 6px
+- Four computed stats: longest totality in Tunisia with place, greatest eclipse time in Tunis (local), shadow path width at maximum, Saros series
+- Locale-aware number formatting (French "257,7 km") via Intl.NumberFormat
+- Verified: typecheck, lint, i18n:check (815 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
