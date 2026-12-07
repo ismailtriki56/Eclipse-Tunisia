@@ -190,7 +190,7 @@ export default async function ExplorerDetailPage({ params }: Props) {
                 <ButtonLink href="/destinations">
                   {t.destinationPage.backToDestinations}
                 </ButtonLink>
-                <ButtonLink href="/plan" variant="secondary">
+                <ButtonLink href="/plan" variant="outline">
                   {t.destinationPage.addItinerary}
                 </ButtonLink>
               </div>

@@ -357,7 +357,7 @@ export default async function PackageDetailPage({ params }: Props) {
                 </ul>
               )}
               <div className="mt-6">
-                <ButtonLink href="/stays" variant="secondary" size="sm">
+                <ButtonLink href="/stays" variant="outline" size="sm">
                   {t.home.openStays}
                 </ButtonLink>
               </div>
@@ -379,7 +379,7 @@ export default async function PackageDetailPage({ params }: Props) {
               {soldOut ? t.form.waitlistDescription : t.form.description}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href="/packages" variant="secondary">
+              <ButtonLink href="/packages" variant="outline">
                 {t.common.backToPackages}
               </ButtonLink>
               <ButtonLink href="/plan" variant="ghost">

@@ -121,7 +121,7 @@ export default async function EclipseInfoPage({ params }: Props) {
               title={t.eclipsePage.timesTitle}
               description={t.eclipsePage.timesDescription}
             />
-            <ButtonLink href="/plan" variant="secondary" className="shrink-0">
+            <ButtonLink href="/plan" variant="outline" className="shrink-0">
               {t.eclipsePage.buildItinerary}
             </ButtonLink>
           </div>
@@ -194,7 +194,7 @@ export default async function EclipseInfoPage({ params }: Props) {
               title={t.eclipsePage.explorerTitle}
               description={t.eclipsePage.explorerDescription}
             />
-            <ButtonLink href="/plan" variant="secondary" className="shrink-0">
+            <ButtonLink href="/plan" variant="outline" className="shrink-0">
               {t.eclipsePage.buildItinerary}
             </ButtonLink>
           </div>

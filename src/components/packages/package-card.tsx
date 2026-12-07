@@ -98,7 +98,7 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
           </p>
           <ButtonLink
             href={`/packages/${pkg.slug}`}
-            variant="secondary"
+            variant="outline"
             size="sm"
             className="relative z-10 shrink-0"
           >

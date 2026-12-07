@@ -1,64 +1,60 @@
 "use client";
 
-import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Countdown } from "@/components/home/countdown";
-import { images, imageCredit } from "@/data/images";
 import { site } from "@/lib/site";
 import { totalityDestinations } from "@/lib/eclipse/destinations";
 import { formatDuration } from "@/lib/format";
 import { useLanguage } from "@/context/language-context";
+import { destinationText } from "@/lib/destination-text";
+import { EclipseHeroArt } from "@/components/home/eclipse-hero-art";
 
 export function Hero() {
   const { t } = useLanguage();
-  const hero = images.eclipseHero;
   const longest = totalityDestinations()[0];
   const duration =
     formatDuration(longest?.centralDurationSeconds ?? null) ?? t.common.partial;
-  const subheadline = t.hero.subheadline.replace("{duration}", duration);
+  const place = longest ? destinationText(t, longest.destination).name : "";
+  const subheadline = t.hero.subheadline
+    .replace("{place}", place)
+    .replace("{duration}", duration);
 
   return (
-    <section className="relative isolate flex min-h-[80vh] items-end overflow-hidden bg-navy">
+    <section
+      className="relative isolate flex min-h-[780px] items-end overflow-hidden"
+      style={{ background: "linear-gradient(180deg,#27406B 0%,#6C6A83 38%,#D79B6B 66%,#F0C27E 74%)" }}
+    >
       <div className="absolute inset-0">
-        <Image
-          src={hero.url}
-          alt={hero.alt}
-          width={hero.width}
-          height={hero.height}
-          priority
-          sizes="100vw"
-          className="h-full w-full object-cover"
-        />
+        <EclipseHeroArt />
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(14,28,50,.82), rgba(14,28,50,.5) 48%, rgba(14,28,50,.08))",
+              "linear-gradient(90deg, rgba(14,28,50,.55) 0%, rgba(14,28,50,.3) 40%, rgba(14,28,50,0) 70%)",
           }}
         />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-40">
-        <div className="max-w-3xl">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-gold">
-            <span aria-hidden className="h-px w-10 bg-gold/70" />
+      <div className="relative container-premium pt-[230px] pb-[120px]">
+        <div className="max-w-[640px]">
+          <p className="eyebrow-on-dark">
             {t.hero.eyebrow}
           </p>
 
-          <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ivory text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 h1-premium text-white">
             {t.hero.headline}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/85 text-pretty sm:text-lg">
+          <p className="mt-6 max-w-[520px] text-[18px] leading-[1.65] text-ivory/85">
             {subheadline}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <ButtonLink href="/packages" size="lg" variant="inverse">
+          <div className="mt-9 flex flex-wrap items-center gap-[14px]">
+            <ButtonLink href="/packages" size="lg" variant="gold">
               {t.hero.viewPackages}
             </ButtonLink>
-            <ButtonLink href="/explorer" size="lg" variant="outline">
+            <ButtonLink href="/explorer" size="lg" variant="ghost">
               {t.hero.explorePath}
             </ButtonLink>
           </div>
@@ -80,7 +76,7 @@ export function Hero() {
             }}
           />
           <p className="mt-4 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-ivory/40">
-            {t.common.photoCredit}: {imageCredit(hero)} · Wikimedia Commons
+            {t.common.photoCredit}: Illustration · Wikimedia Commons
           </p>
         </div>
       </div>

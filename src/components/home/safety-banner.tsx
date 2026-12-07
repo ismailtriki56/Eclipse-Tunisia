@@ -28,7 +28,7 @@ export function SafetyBanner() {
               </p>
             </div>
           </div>
-          <ButtonLink href="/safety" variant="primary" className="shrink-0">
+          <ButtonLink href="/safety" variant="outline" className="shrink-0">
             {t.home.readSafety}
           </ButtonLink>
         </div>

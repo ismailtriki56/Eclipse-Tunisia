@@ -18,7 +18,7 @@ export function FeaturedPackages() {
             title={t.home.packagesTitle}
             description={t.home.packagesDesc}
           />
-          <ButtonLink href="/packages" variant="secondary" className="shrink-0">
+          <ButtonLink href="/packages" variant="outline" className="shrink-0">
             {t.home.comparePackages}
           </ButtonLink>
         </div>

@@ -36,7 +36,7 @@
     headline: "La plus longue éclipse totale du siècle traverse la Tunisie.",
     subheadline:
       "Le 2 août 2027, la totalité atteint 6 min 23 s en Égypte, la plus longue entre 1991 et 2114. Depuis Djerba, la Tunisie connaît {duration} d'obscurité en plein midi.",
-    viewPackages: "Voir les séjours éclipse",
+    viewPackages: "Voir les voyages éclipse",
     explorePath: "Explorer la bande",
     countdown: "Temps restant avant la plus grande éclipse",
     eventDate: "2 août 2027",
@@ -46,6 +46,7 @@
     seconds: "s",
     complete:
       "L'éclipse est passée. Les circonstances publiées restent exactes comme archive de ce qui a été observé.",
+    illustrationCaption: "Illustration",
   },
   stats: {
     longest: "Plus longue totalité en Tunisie",

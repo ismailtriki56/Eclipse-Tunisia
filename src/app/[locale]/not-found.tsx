@@ -22,8 +22,8 @@ export default function NotFound() {
         {t.notFound.description}
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/">{t.notFound.home}</ButtonLink>
-        <ButtonLink href="/explorer" variant="secondary">
+        <ButtonLink href="/" variant="gold">{t.notFound.home}</ButtonLink>
+        <ButtonLink href="/explorer" variant="outline">
           {t.notFound.explorer}
         </ButtonLink>
       </div>

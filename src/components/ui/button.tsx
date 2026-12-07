@@ -6,28 +6,23 @@ import { cn } from "@/lib/cn";
 import { useLanguage } from "@/context/language-context";
 import { localePath } from "@/lib/locale-path";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse" | "outline" | "gold";
+type Variant = "gold" | "ghost" | "outline" | "navy";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium tracking-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold tracking-[0.04em] transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-navy text-ivory shadow-sm hover:bg-navy-800 hover:shadow-md active:translate-y-px",
-  secondary:
-    "border border-line-strong bg-paper text-navy hover:border-navy hover:text-navy",
-  ghost: "text-navy hover:bg-black/5",
-  inverse: "bg-gold text-navy hover:bg-gold-600 hover:text-ivory shadow-sm",
-  outline:
-    "border border-ivory/50 text-ivory hover:border-gold hover:text-gold",
-  gold: "bg-gold text-navy hover:bg-gold-600 hover:text-ivory shadow-sm",
+  gold: "bg-[var(--color-gold)] text-[var(--color-navy)] hover:bg-[var(--color-gold-hover)]",
+  ghost: "border border-white/70 text-white hover:bg-white/12",
+  outline: "border border-[var(--color-navy)] text-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-[var(--color-ivory)]",
+  navy: "bg-[var(--color-navy)] text-white",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-13 px-8 text-base",
+  sm: "h-10 px-4.5 text-sm",
+  md: "h-12 px-6 text-sm",
+  lg: "h-14 px-7 text-base",
 };
 
 interface CommonProps {
@@ -38,7 +33,7 @@ interface CommonProps {
 }
 
 export function Button({
-  variant = "primary",
+  variant = "gold",
   size = "md",
   className,
   children,
@@ -56,7 +51,7 @@ export function Button({
 
 export function ButtonLink({
   href,
-  variant = "primary",
+  variant = "gold",
   size = "md",
   className,
   children,

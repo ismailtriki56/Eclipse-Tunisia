@@ -65,7 +65,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 xl:flex">
           <LanguageSwitcher />
-          <ButtonLink href="/plan" size="sm" variant="primary">
+          <ButtonLink href="/plan" size="sm" variant="gold">
             {t.header.planTrip}
           </ButtonLink>
         </div>

@@ -36,7 +36,7 @@
     headline: "The longest total solar eclipse of the century crosses Tunisia.",
     subheadline:
       "On 2 August 2027 totality peaks at 6 min 23 s in Egypt, the longest between 1991 and 2114. From Djerba, Tunisia gets {duration} of darkness at midday.",
-    viewPackages: "View eclipse packages",
+    viewPackages: "View eclipse journeys",
     explorePath: "Explore the path",
     countdown: "Time remaining until greatest eclipse",
     eventDate: "2 August 2027",
@@ -46,6 +46,7 @@
     seconds: "sec",
     complete:
       "The eclipse has passed. The published circumstances remain accurate as a record of what was observed.",
+    illustrationCaption: "Illustration",
   },
   stats: {
     longest: "Longest totality in Tunisia",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { cn } from "@/lib/cn";
 
 interface Remaining {
   days: number;
@@ -93,8 +94,23 @@ export function Countdown({
 
   if (!remaining) {
     return (
-      <div className={className} aria-hidden>
-        <div className="h-16 w-64 animate-pulse rounded-lg bg-white/10" />
+      <div className={cn(className, "countdown-skeleton")} aria-hidden>
+        <div>
+          <div className="skeleton-number" />
+          <div className="skeleton-label" style={{ width: "32px" }} />
+        </div>
+        <div>
+          <div className="skeleton-number" />
+          <div className="skeleton-label" style={{ width: "36px" }} />
+        </div>
+        <div>
+          <div className="skeleton-number" />
+          <div className="skeleton-label" style={{ width: "40px" }} />
+        </div>
+        <div>
+          <div className="skeleton-number" />
+          <div className="skeleton-label" style={{ width: "40px" }} />
+        </div>
       </div>
     );
   }

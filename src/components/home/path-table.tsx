@@ -23,7 +23,7 @@ export function PathTable() {
             title={t.home.pathTitle}
             description={t.home.pathDesc}
           />
-          <ButtonLink href="/destinations" variant="secondary" className="shrink-0">
+          <ButtonLink href="/destinations" variant="outline" className="shrink-0">
             {t.home.viewAllDestinations}
           </ButtonLink>
         </div>
