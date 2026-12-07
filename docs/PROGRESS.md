@@ -516,3 +516,18 @@ pointer events over the toolbar, making the map/grid toggle unclickable.
 - Four computed stats: longest totality in Tunisia with place, greatest eclipse time in Tunis (local), shadow path width at maximum, Saros series
 - Locale-aware number formatting (French "257,7 km") via Intl.NumberFormat
 - Verified: typecheck, lint, i18n:check (815 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
+
+## 2026 Redesign — Premium Redesign: Step 4 (Journeys Section & Package Cards)
+
+- Section padding 90px 0, header: eyebrow + H2 "Six ways to meet the shadow." (max-width 640px), outline "Compare all journeys" button right, gold hairline divider (margin 40px 0)
+- Grid: 3 columns desktop, gap 28px (1 column mobile)
+- Card: white bg, 1px #E4DAC8 border, radius 4px, shadow 0 18px 40px rgba(31,53,86,.08), hover translateY(-4px)
+- Photo: aspect-ratio 4/3, next/image with correct sizes, CSS gradient placeholder for missing photos, photo credit caption bottom-left (10px, rgba(255,255,255,.85))
+- Body padding 26px: label line 11px uppercase tracking .14em (bold navy nights + dark-gold place, "0 nights" -> "Day experience"), title Cormorant 30px, description 14px/1.6 #4A5B75
+- Price section: top border 1px #E4DAC8, pt-18px, flex between: left "FROM · PER PERSON" (9px, tracking .2em, #6B5A3A) over price Cormorant 24px, right navy small "View itinerary" button
+- Longest totality: 2px #D9A94F border + navy ribbon top-left photo (bg #1F3556, gold text, 10px, uppercase, tracking .16em, padding 7px 14px 7px 12px)
+- Limited: badge top-right photo, bg #D9A94F, navy text, 11px, weight 600, padding 7px 12px, radius 2px
+- Sold out: badge top-right bg #B4432F, white text, uppercase, tracking .14em; photo filter saturate(.65) + rgba(31,53,86,.25) overlay; price text #8C8577; button becomes outline "Join waiting list" opening enquiry form with package preselected
+- Removed red "Illustrative" pill; centred note under grid: "Illustrative planning prices, two sharing, flights excluded." (localized)
+- Added locale keys: longestTotality, joinWaitlist, viewItinerary, dayExperience, fromPerPerson
+- Verified: typecheck, lint, i18n:check (821 keys), test (6/6), verify:eclipse (37/37), build (200 pages)
